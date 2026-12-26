@@ -1,0 +1,100 @@
+\section{Recovering eight weights from three uncertainties}\label{sec:weights}
+
+The next proposition separates the geometry of the program from the properties of a code. Suppose the local uncertainties are stable and their sum in $P$ loses no normalized entropy under $D$. A deficit in a local dimension can still be supplied by increasing a singleton weight. For this we must know how much entropy can be gained by adding every subset of full local spaces after projection.
+
+\begin{proposition}\label{prop:weights}
+Let $Y_i\preceq \grid(U_i)$ be stable vectors in $P$ and $Y=Y_1+Y_2+Y_3$. Suppose there are $\delta_i\ge0$ with
+\begin{align}
+ h(Y_i)+\delta_i&\ge\dim U_i-a_i, \qquad h(DY)=h(Y), \label{eq:cert1}\\
+ h\left(DY+\grid\left(D\sum_{i\in J}U_i\right)\right)
+          &\ge h(Y)+\delta(J) \qquad(J\subseteq\all). \label{eq:cert2}
+\end{align}
+Then $a\in\cP$ for $a\ge0$.
+\end{proposition}
+
+\begin{proof}
+We compute the weights before adding the deficits, construct a lower bound for every required rank, and then include the deficits. All identities of stable vectors in the proof are up to $\simeq$.
+
+\para{Step 1. The dimensions}
+For distinct $i,j,k$ write
+\[
+ T=Y_1\wedge Y_2\wedge Y_3,\qquad C_{ij}=Y_i\wedge Y_j,\qquad
+ N=C_{12}+C_{13}+C_{23}.
+\]
+Use $z_{ij}$ for $z_{\{i,j\}}$ and likewise for other sets. Put
+\[
+           z_{123}=h(T),\quad z_{ij}=h(C_{ij})-h(T),\quad
+           n=h(N)=z_{123}+\sum_{i<j}z_{ij}.
+\]
+The last equality follows from \eqref{eq:valuation}, since $C_{ij}\wedge(C_{ik}+C_{jk})=T$. Indeed $C_{ik}+C_{jk}\preceq Y_k$, and $T$ is contained in each of the three pairwise intersections. Also $N\wedge Y_i=C_{ij}+C_{ik}$ by \eqref{eq:modular}. Set $Y_i^+=Y_i+N=Y_i+C_{jk}$. Since $C_{jk}\preceq Y_j^+$ and $C_{ik}\preceq Y_i$, two applications of \eqref{eq:modular} give
+\[
+ Y_i^+\wedge Y_j^+
+   =C_{jk}+(Y_i\wedge (Y_j+C_{ik}))
+   =C_{jk}+C_{ik}+C_{ij}=N .
+\]
+Let $\beta_i=h(Y_i^+)-n$ and $C_i^+=Y_i^+\wedge(Y_j^++Y_k^+)$. From \eqref{eq:valuation},
+\begin{align*}
+ z_*&=h(C_i^+)-n=n+\beta_1+\beta_2+\beta_3-h(Y),\\
+ z_i&=\beta_i-z_*=h(Y)-h(Y_j+Y_k).
+\end{align*}
+Here $N\preceq Y_j+Y_k$ and $N\preceq C_i^+$. Thus all weights are nonnegative, $z_*$ is independent of $i$, and
+\begin{equation}\label{eq:count}
+                h(Y_i)=z_{123}+z_{ij}+z_{ik}+z_i+z_* .
+\end{equation}
+
+\para{Step 2. Rational directions}
+For a rational pair $(r,t)\ne(0,0)$, start with the three independent $Y_i$ and append the rounded value of $Y_1+Y_2-Y_3$ to their joint label. Denote their projections with this label by $X_1,X_2,X_3$ and form
+\[
+                           Z_{r,t}=rX_1+tX_2
+\]
+on this single joint vector. By Lemma~\ref{lem:meet} the joint vector and its images are stable. Moreover
+\begin{equation}\label{eq:relation}
+   Z_{r,t}\preceq \grid(L_*(\Q(r,t))),\qquad
+   Z_{r,t}\preceq Y_j+Y_k\quad(j\ne k).
+\end{equation}
+For the first containment, the projections of $X_i$ modulo $U_i$ and the residual $X_1+X_2-X_3$ have zero normalized entropy. The map to $rX_1+tX_2$ modulo $L_*(\Q(r,t))$ vanishes on the common kernel of those constraints, hence factors through them. For the second containment we can express the combination using any two of the three coordinates up to a residual of zero normalized entropy. Use Lemma~\ref{lem:dependent}, $X_i\preceq Y_i$ and rational scaling. A residual of zero normalized entropy is contained in zero by definition.
+
+By the construction of the meet, $Z_{1,0}=Y_1\wedge(Y_3-Y_2)=Y_1\wedge(Y_3+Y_2)$, where we used rational scaling. Consequently
+\[
+                  Z_{1,0}+N=C_1^+,\qquad Z_{0,1}+N=C_2^+
+\]
+by \eqref{eq:modular}. If $r\ne0$, then $C_1^+\preceq Z_{r,t}+Y_2^+$ by writing $X_1=r^{-1}(Z_{r,t}-tX_2)$ and using Lemma~\ref{lem:dependent}. Since $C_1^+\wedge Y_2^+=N$, we obtain
+\[
+ h(Z_{r,t}+N)-n\ \ge\
+ h(Z_{r,t}+Y_2^+)-h(Y_2^+)\ \ge\ z_*
+\]
+by \eqref{eq:diminish} and \eqref{eq:valuation}. If $t\ne0$, one can use $C_2^+$ and $Y_1^+$ instead. For the whole plane, $Z_{1,0}+Z_{0,1}$ gains $2z_*$ over $N$, since $C_1^+\wedge C_2^+=N$. These two summands are independent draws under the convention of Section~\ref{sec:entropy}.
+
+\para{Step 3. A witness for each inequality}
+Fix $\cI,E$ and write $L=L_*(E)+\sum_{S\in\cI}L_S$. First sum the $C_{ij}$ and $T$ selected by the nonsingletons of $\cI$, taking zero for an empty sum. This vector is contained in $N$ and has entropy at least the sum of the corresponding weights by Step 1. For a line add $Z_{r,t}$ on that line, for the plane add $Z_{1,0}+Z_{0,1}$, and for $E=0$ add nothing. The entropy gain is at least $(\dimq E)z_*$ by Step 2 and \eqref{eq:diminish}.
+
+Finally add $Y_i$ for each $i$ in $J=\{i:\{i\}\in\cI\}$. At each such addition the previous sum lies below $Y_j+Y_k$ for the other two indices, by \eqref{eq:relation} and the definition of the intersections. The gain is therefore at least $z_i$. The resulting sum $Z$ satisfies
+\begin{equation}\label{eq:witness}
+ Z\preceq Y,\qquad Z\preceq \grid(L),\qquad
+ h(Z)\ge\sum_{S\in\cI}z_S+(\dimq E)z_* .
+\end{equation}
+For the second assertion, containment in both $\grid(U_i)$ and $\grid(U_j)$ implies zero entropy modulo $U_i\cap U_j$, by taking the two quotient maps together. This also applies to $T$.
+
+Since $Z\preceq Y$, the inequality $g(Y\mid Z)\ge g(DY\mid DZ)$ and $h(DY)=h(Y)$ give $h(DZ)=h(Z)$. Put $V=\grid(D\sum_{i\in J}U_i)$. Then $DZ,V\preceq \grid(DL)$, so
+\[
+          \dim DL\ge h(DZ+V)
+              \ge h(Z)+h(DY+V)-h(DY)
+              \ge h(Z)+\delta(J)
+\]
+by \eqref{eq:diminish} and \eqref{eq:cert2}. Thus increasing each $z_i$ by $\delta_i$ preserves every required bound \eqref{eq:rank}. Equations~\eqref{eq:count} and~\eqref{eq:cert1} give \eqref{eq:demand} for these increased weights.
+\end{proof}
+
+\para{Subspaces}
+For real subspaces $Y_i\subseteq U_i$ the same proof gives
+\begin{equation}\label{eq:subspaces}
+ D\text{ injective on }\sum_i Y_i
+ \quad\Longrightarrow\quad
+ \big(\dim U_i-\dim Y_i\big)_{i=1}^3\in\cP .
+\end{equation}
+Indeed, take $h=\dim$, $\delta_i=0$ and use sums, intersections and inclusions. For \eqref{eq:relation} take the image
+\[
+ Z_{r,t}=\{rx+ty:x\in Y_1,\ y\in Y_2,\ x+y\in Y_3\}.
+\]
+The proof of \eqref{eq:witness} now gives a subspace of $L$ on which $D$ is injective.
+
+We also use \eqref{eq:subspaces} over a number field $\K\subset\R$ of degree $d_K$ over $\Q$ when $A,B,D$ are defined over $\K$. For $l$ copies take rational subspaces $Y_i\subseteq U_i(\K)^l$, where $(\K)$ denotes points over $\K$. Apply $D$ componentwise and replace $\dim Y_i$ by $\dimq Y_i/(l d_K)$. Indeed all the subspace calculations hold with this normalized dimension. Each $L$ in \eqref{eq:witness} has a basis over $\K$, so the projected witness lies in $D(L(\K))^l$, of rational dimension $l d_K\dim DL$. Thus the right sides of \eqref{eq:rank} are unchanged.

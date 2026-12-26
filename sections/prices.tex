@@ -1,0 +1,53 @@
+\section{Zero and full budgets, and zero prices}\label{sec:prices}
+
+The converse for minimal points uses all three sensors. If one sensor has zero leading rate or can afford its full reading dimension, a two-sensor calculation suffices. It also settles prices that leave some lengths uncharged.
+
+\begin{proposition}\label{prop:free}
+Every $a\in\cR_{\rm seq}$ with $a_3\in\{0\}\cup[m_3,\infty)$ belongs to $\cP$. For $p\in\R^3_+$ with $p_3=0$,
+\begin{equation}\label{eq:zero}
+                   L_b(p)=b\min_{a\in\cP}p^\top a+O(1).
+\end{equation}
+The same assertions hold with the indices permuted.
+\end{proposition}
+\begin{proof}
+For the full budget or a zero price at sensor 3, give the decoder $Z=x_3$ and put $e=0$. For a zero budget at sensor 3, take $Z$ constant and $e=R_3=o(b)$. In this last case $r(\{3\})=0$ by \eqref{eq:information}, so the target is a function of the first two readings. In both cases give all the private seeds, denoted by $\Omega$, to the decoder. Then $H(M_3\mid Z,\Omega)\le e$.
+
+Subtract from $x_1,x_2,v$ their conditional means given $Z$. These means are linear in $Z$. The residual pair has a fixed linear support. Split off its two private spaces as in \eqref{eq:private}. On the quotient each of the two local projections modulo its private space is injective, since a private component can be subtracted. Thus the residual observations have coordinates $(u_1,t),(u_2,t)$ and the residual target is
+\[
+                B_1u_1+B_2u_2+Jt .
+\]
+Here $u_1,u_2,t$ are jointly nonsingular Gaussian, independent of $Z$, and we keep all private coordinates. Let $g_i=\rank B_i$ and $g_0=\rank(\pi J)$ for the quotient $\pi$ by $\im B_1+\im B_2$.
+
+For $\{i,j\}=\{1,2\}$, giving $u_j,t,Z,\Omega$ determines $M_j$. Approximating the remaining variation in $B_i u_i$ therefore gives
+\[
+ H(M_i\mid u_j,t,Z,\Omega)\ge g_i b-e-O(1).
+\]
+This follows from the Gaussian error bound used in Proposition~\ref{prop:info}, charging at most $e$ for $M_3$. Likewise the target projected by $\pi$ gives
+\[
+             I(t;M_1,M_2\mid Z,\Omega)\ge g_0 b-e-O(1).
+\]
+Since $M_1$ is determined by $u_1,t,Z,\Omega$, the chain rule gives
+\[
+ H(M_1,M_2\mid t,Z,\Omega)\ge
+ H(M_1\mid u_2,t,Z,\Omega)+H(M_2\mid u_1,t,Z,\Omega).
+\]
+Adding the bound on the information about $t$ yields
+\begin{equation}\label{eq:two}
+          R_i\ge g_i b-e-O(1),\qquad
+          R_1+R_2\ge (g_1+g_2+g_0)b-3e-O(1).
+\end{equation}
+
+The two endpoints at leading order are
+\[
+        (g_1+g_0,g_2,c),\qquad (g_1,g_2+g_0,c),
+\]
+where we take $c=m_3$ for full budget or zero price, and $c=0$ for zero budget. They coincide if $g_0=0$. Using a section of $\pi$ on $\im(\pi J)$, write
+\[
+                    J=B_1D_1+B_2D_2+D_0T,\qquad \rank T=g_0 .
+\]
+Sensor $i$ uses $g_i$ linear coordinates for $B_i(u_i+D_i t)$, and we assign the $g_0$ coordinates of $Tt$ to either sensor. These reports on residual observations extend linearly to the original local spaces. Applied to raw inputs they produce the intended values plus linear functions of $Z$. In the full or uncharged case sensor 3 reports $x_3$ so that the decoder can subtract these functions. In the zero-budget case sensor 3 sends a fixed one-bit word. The same convention applies to any sensor with no scalar reports.
+
+Both vectors of report counts belong to $\cP$ by the kernel argument of Proposition~\ref{prop:private}, Step 4. By convexity and upward closure this covers every budget allowed to leading order by \eqref{eq:two} with $a_3\ge c$. For $p_3=0$, choose the cheaper endpoint. For each scalar report send the signed integer part and $b+O(1)$ fractional bits. A fixed guard suffices because reconstruction is linear. The weighted length agrees with the lower bound from \eqref{eq:two} up to $O(1)$. Since every vector of $\cP$ is attainable and that endpoint belongs to $\cP$, this proves \eqref{eq:zero}.
+\end{proof}
+
+The leading inequalities in \eqref{eq:two} have the form of Sun's two-user zero-error region over a finite field \cite[Theorem~1]{Sun}. For observation row spaces $\mathcal H_i$ and demand row space $\cD\subseteq\mathcal H_1+\mathcal H_2$, the individual lower bounds there are $\dim\cD-\dim(\cD\cap\mathcal H_j)$ for $j\ne i$. The sum bound adds $\dim(\cD\cap\mathcal H_1\cap\mathcal H_2)$ to their sum. In the residual model, restricting demand rows to $u_i$ has kernel $\cD\cap\mathcal H_j$ and rank $g_i$. On the common coordinates $t$, the rows in the triple intersection form $\{\lambda J:\lambda B_1=\lambda B_2=0\}$, of dimension $\rank(\pi J)=g_0$.\par

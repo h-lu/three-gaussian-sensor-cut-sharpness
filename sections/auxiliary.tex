@@ -1,0 +1,61 @@
+\section{Two entropy constructions}\label{sec:auxiliary}
+
+The first construction adds a label so that the normalized entropy of the rounded vector given the rounded value of one linear form vanishes. The second gives scalar input grids whose images under finitely many real maps have controlled cardinalities.
+
+\subsection{Retaining one coordinate}
+For the proof of Lemma~\ref{lem:thin} the entropy of the vector may vary with the common conditioning variable $\Lambda$. We choose the size of the additional alphabet separately at each value of $\Lambda$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:thin}]
+Write $V=\rnd X$, $S=\rnd{\lambda X}$ and $L=L_X$. For a finite random variable $W$ with label $L_W$ write
+\[
+   \iota_W=-\log\Prob(W\mid \Lambda,L_W),\qquad
+   c_W(\ell)=H(W\mid\Lambda=\ell,L_W),
+\]
+where the first expression uses the mass at the sampled value and the second averages over the label at the indicated $\ell$.
+
+\para{Step 1. Conditional masses}
+We claim that $\E|\iota_W-c_W(\Lambda)|=o(b)$ for $W=V,S$ with label $L$. For either variable, use a copy $(W',L')$ independent given $\Lambda$. The integer sum $W+W'$ with labels $L,L'$ has entropy given these labels and $\Lambda$ equal to $H(W\mid\Lambda,L)+o(b)$ by stability, linear mapping and bounded rounding ambiguity. Also
+\[
+       \E\frac{\Prob(W+W'\mid\Lambda,L,L')}
+                    {\Prob(W\mid\Lambda,L)}\le1 .
+\]
+Indeed, fixing $\Lambda,L,L',W'$ cancels the denominator on summing over $W$. For $D_0=\iota_W-\iota_{W+W'}$ this gives $\E 2^{D_0}\le1$, hence $\E(D_0)_+=O(1)$. The entropy comparison gives $\E D_0=o(b)$. Thus $\E|D_0|=2\E(D_0)_+-\E D_0=o(b)$. Interchanging $W,W'$ and applying conditional Jensen to $|\iota_W-\iota_{W'}|$ proves the claim.
+
+Since $S$ is determined by $V$ up to bounded ambiguity, the conditional information of $V$ given $\Lambda,L,S$ differs in mean absolute value by $o(b)$ from $c_V(\Lambda)-c_S(\Lambda)$. This follows from the identity for the negative logarithms of the conditional masses,
+\[
+        -\log\Prob(V\mid\Lambda,L,S)
+            =\iota_V-\iota_S-\log\Prob(S\mid\Lambda,L,V).
+\]
+The negative part of $c_V-c_S$ is uniformly bounded by the same ambiguity.
+
+\para{Step 2. A linear form modulo one}
+Put $M=2^{\max(0,\lfloor c_V(\Lambda)-c_S(\Lambda)\rfloor)}$. For a vector $\theta$ uniform on the unit cube, consider the integer label
+\[
+               f_\theta(v)=\big\lfloor M\{\theta^\top v\}\big\rfloor
+\]
+where braces denote fractional part. For two distinct integer vectors the probability of a common label is at most $2/M$, since their difference gives a uniform scalar modulo one. At a fixed conditioning value of $\Lambda,L,S$, if $V=v$ has conditional mass $p$, the expected mass of its bin over $\theta$ is at most $p+2/M$. Jensen's inequality gives a lower bound $\min(-\log p,\log M)-\log 3$ on the mean negative logarithm of that mass. By Step 1 some deterministic $\theta$ at each precision gives $F_0=f_\theta(V)$ with
+\[
+      H(F_0\mid\Lambda,L,S)\ge \E\log M-o(b)
+                          =\big(h(X)-1\big)b-o(b).
+\]
+The entropy given only $\Lambda,L$ is at most $\E\log M$. Appending $F_0$ to $L$ therefore gives $h(X^\circ)=h(\lambda X^\circ)=1$ by the chain rule. Conditioning shows $X^\circ\preceq X$.
+
+\para{Step 3. Stability}
+The two labels $F_0,F_0'$ determine $f_\theta(V+V')$ up to one carry. Given $\Lambda,L,L'$, this last bin has entropy at least $H(F_0\mid\Lambda,L)-O(1)$, by giving $V'$ and translating the bins on the circle. Thus conditioning on both extra labels reduces the entropy of $V+V'$ by at least $(h(X)-1)b-o(b)$. Since $X$ was stable, the resulting normalized entropy is at most one. The opposite bound follows by giving one summand. This proves stability.
+\end{proof}
+
+\subsection{Grids for real linear maps}
+For a grid with small exact images, we use the degree spaces $\cD_k(c)$ in the proof of Lemma~\ref{lem:matrix}, Section~\ref{sec:matrix}. Here $c$ lists the coefficients of all the maps in Lemma~\ref{lem:grid}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:grid}]
+Choose $k$ with $d_{k+1}/d_k$ close to one and rational bases $m,m'$ of $\cD_k(c),\cD_{k+1}(c)$, of lengths $s=d_k,s'=d_{k+1}$. For a large fixed integer $q$ form the alphabet
+\[
+           A_0=\left\{\sum_{j=1}^s t_j m_j:0\le t_j<q,\quad
+                                  t_j\in\Z\right\}.
+\]
+There are $q^s$ distinct values. For any listed scalar output on inputs in $A_0$, the coefficients in $m'$ have fixed denominators and magnitude $O_k(q)$. Thus there are at most $(C_k q)^{s'}$ outputs.
+
+Set $l=\lfloor b/(s\log q)\rfloor$. Send a word $w\in A_0^l$ to the real number $\sum_{j=1}^l\omega_j w_j$ with independent $\omega_j$ uniform in $[0,c_0/(b^3 l)]$, with $c_0>0$ fixed small enough that all these real images lie in $[-b^{-3},b^{-3}]$. For two distinct words the probability of distance less than $2^{-b}$ is at most $C_{k,q,c_0}b^3 l2^{-b}$ by conditioning on all but one differing position. As $|A_0|^l\le 2^b$, there are choices for which the graph joining these close pairs has average degree at most $C_{k,q,c_0}b^3 l$. In a random ordering keep vertices that precede every neighbor. They form an independent set and each vertex of degree $d$ is kept with probability $1/(1+d)$. By convexity some such set has at least $|A_0|^l/(1+C_{k,q,c_0}b^3 l)$ members.
+
+Take their real images as the grid. A scalar output has at most $(C_k q)^{ls'}$ values by applying the first count at each position. Choose $s'/s$ near one, then $q$ large and finally $b$ sufficiently large. A diagonal choice gives a scalar upper bound $2^{b+o(b)}$ and grid size $2^{b-o(b)}$. For rank $r$ use $r$ independent output rows. For the entropy lower bound condition on all inputs except those on $r$ independent columns. The remaining map is injective with a fixed inverse on its image. The spacing therefore allows only boundedly many possibilities per rounded output.
+\end{proof}

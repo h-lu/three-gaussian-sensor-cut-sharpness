@@ -1,0 +1,77 @@
+% This article uses no EPS assets.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={When are cuts sharp for three Gaussian sensors?},pdfauthor={Haibo Lu}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\mathbb K}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cmin}{\cC_{\min}}
+\newcommand{\grid}{\mathsf{G}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\all}{[3]}
+\newcommand{\barS}{{\bar S}}
+\newcommand{\dimq}{\dim_{\Q}}
+\newcommand{\mi}[1]{\lVert #1\rVert_\infty}
+\newcommand{\rnd}[1]{[#1]_b}
+\newcommand{\para}[1]{\par\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\title[Cut bounds for three Gaussian sensors]{When are cuts sharp for three Gaussian sensors?}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\begin{abstract}
+Three sensors observe one sample of jointly Gaussian vectors and send separate nonempty binary prefix words without feedback. To estimate a linear function with root mean squared error at most $2^{-b}$, we seek expected word lengths $R_i\le a_i b+o(b)$. Cut bounds constrain $a$ to a polyhedron. We prove that an eight-variable linear program decides attainability at every coordinatewise minimal point, allowing singular observations and private randomization. This determines when cuts give the entire region and when they give the optimum at specified nonnegative prices. Every budget accepted by the program admits deterministic codes, with $R_i\le a_i b+O(1)$ for algebraic data. For readings $X,Y,X+Y$ with $(X,Y)$ nonsingular and target $X+\Gamma Y$ with $\Gamma,\Gamma-I$ invertible, the cuts give the entire region exactly when every eigenspace at a rational eigenvalue of $\Gamma$ has dimension at most half that of $X$.
+\end{abstract}
+\maketitle
+\input{sections/intro}
+\input{sections/model}
+\input{sections/outer}
+\input{sections/codes}
+\input{sections/entropy}
+\input{sections/weights}
+\input{sections/vertex}
+\input{sections/local}
+\input{sections/prices}
+\input{sections/algebraic}
+\appendix
+\input{sections/auxiliary}
+\input{sections/interval}
+\input{sections/quant}
+\input{sections/references}
+\end{document}

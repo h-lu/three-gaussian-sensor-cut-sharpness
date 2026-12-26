@@ -1,0 +1,11 @@
+Diagonal (2, 3, 4), cuts sharp True, sum minima 9/2 (cuts), 9/2 (program).
+Diagonal (2, 2, 3), cuts sharp False, sum minima 9/2 (cuts), 5 (program).
+Diagonal (2, 2, 3): nested information 3, optimized cuts 9/2, actual sum 5.
+Gamma=3 at ['1/2', '1/2', '1/2'], criterion returns excluded.
+Gamma=3 at ['1/4', '3/4', '3/4'], criterion returns excluded.
+Gamma=3 at ['15/32', '47/64', '47/64'], criterion returns undecided.
+Gamma=3 at [0, 1, 1], criterion returns attainable.
+Gamma=3, prices [1, 1, 1] cuts sharp False
+Gamma=3, prices [2, 1, 1] cuts sharp True
+Gamma=3, prices [0, 1, 1] cuts sharp True
+Empty blocks, dependent readings, duplicates, and full targets passed.

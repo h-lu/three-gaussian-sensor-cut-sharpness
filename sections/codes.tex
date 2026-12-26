@@ -1,0 +1,184 @@
+\section{Local prefix codes from the rank inequalities}\label{sec:codes}
+
+We encode each quantized reading by a translate of a finite set of integer offsets. We first give size and separation conditions on these sets, then construct them using \eqref{eq:rank}. A different choice of offsets will give an attainable budget outside the program.
+
+\subsection{Covering by translates}
+Use arbitrary fixed coordinates in $P$ and its quotient. Suppose that, for every sufficiently large integer $N$, there are nonempty sets $\cZ_i\subseteq[-N,N]^{m_i}\cap\Z^{m_i}$. Write $I=\sum_i A_i\cZ_i$. For the desired budget $a$, require
+\begin{equation}\label{eq:set}
+ |\cZ_i|\ge N^{m_i-a_i-o(1)},\qquad
+ w\in I-I,\ \mi{Dw}\le c_0
+        \quad\Longrightarrow\quad \mi w\le c_1,
+\end{equation}
+where $c_0\ge 1+\|DA\|_\infty$ and $c_1$ is fixed. Here and below a matrix maximum norm is the induced norm. The size requirement measures how many local inputs may use the same word.
+
+For sensor $i$ let $x_i^\natural=\lfloor N(x_i-\lfloor x_i\rfloor)\rfloor$. We cover $\{0,\ldots,N-1\}^{m_i}$ by integer translates of $\cZ_i$. A uniform translation in $[-2N,2N]^{m_i}\cap\Z^{m_i}$ covers any given point with probability
+\[
+                      p_i=|\cZ_i|/(4N+1)^{m_i}.
+\]
+Thus one can choose a translate covering at least a fraction $p_i$ of the remaining probability mass of $x_i^\natural$. Repeating this choice covers all points of positive mass in finitely many steps. Append translates for any remaining points. If $J_i$ is the number of translates preceding the first hit, then $\Prob(J_i\ge j)\le(1-p_i)^j$ for $j\ge1$ and $\E J_i\le 1/p_i$.
+
+The encoder sends the signed integers $\lfloor x_i\rfloor$, for instance by a sign bit and unary magnitude per coordinate. This costs bounded expected length. For $l_i=\lceil\log(1/p_i)\rceil$, send the quotient of $J_i$ by $2^{l_i}$ in unary with a terminator and its remainder in $l_i$ bits. The result is a nonempty prefix word, with expected length
+\begin{equation}\label{eq:covercost}
+             R_i\le m_i\log N-\log|\cZ_i|+O(1).
+\end{equation}
+The lists and widths are fixed before sampling at each precision.
+
+For two supported inputs with the same words, $NA(x-x')=w+Ae$ with $w\in I-I$ and $\mi e\le1$. Since $DA(x-x')=0$, condition \eqref{eq:set} and injectivity of $B$ give $\|v-v'\|\le C'/N$. The decoder can take the target of any one compatible tuple for each word triple with a nonempty cell. There are only countably many triples. Choosing $N$ just above $C'2^b$ gives the asserted uniform accuracy. It also suffices to have \eqref{eq:set} at a sequence of scales with bounded successive ratios.
+
+\subsection{A separated set of generators}
+Suppose \eqref{eq:demand}--\eqref{eq:rank} hold. To construct the sets in \eqref{eq:set} we use generators of types $S\in\cS$ and $*$. Several sensors use the same generator with separate local digits. The key is to count the coefficients that enter the sum of their images in $P$.
+
+Fix $0<\epsilon<1$ and a sufficiently large integer $q$. For each $\nu\in\cS\cup\{*\}$ choose
+\[
+             l_\nu=\left\lfloor(1-\epsilon) z_\nu
+                                      \frac{\log N}{\log q}\right\rfloor
+\]
+independent generators, uniformly on the ball of radius $N/(Cq\log N)$ in $L_\nu$, independently across types. Generator $u_{Sh}\in L_S$ supplies itself to each $i\in S$, and $(x_h,y_h)\in L_*$ supplies $x_h,y_h,x_h+y_h$ to sensors $1,2,3$, respectively. In each type $h$ runs from $1$ to $l_\nu$. Each sensor lifts its vectors to $W_i$ by a fixed linear right inverse of $A_i$ on $U_i$.
+
+Each sensor takes all sums of its lifts with digits $0,\ldots,q-1$ chosen separately at each occurrence. It adds a grid of at least $c N^{m_i-\dim U_i}$ points in $\ker A_i$ of radius $N/4$ and separation greater than two in maximum norm. Rounding to nearest integers gives $\cZ_i$. The box condition holds for a fixed sufficiently large $C$, since the weights are bounded by \eqref{eq:rank}.
+
+Before rounding, a difference of two such sums mapped by $A$ is
+\[
+ w_0=\sum_{S,h}c_{Sh}u_{Sh}+\sum_{h=1}^{l_*}(r_h x_h+t_h y_h).
+\]
+Here $c_{Sh}$ sums the digit differences over $i\in S$. For type $*$ the three differences $d_1,d_2,d_3$ at position $h$ give $(r_h,t_h)=(d_1+d_3,d_2+d_3)$. All coefficients are integers of magnitude at most $3q$. We seek generators for which $\mi{Dw_0}$ exceeds a fixed radius for every nonzero coefficient list.
+
+Fix such a list. Let $\cI$ consist of the $S$ with some $c_{Sh}\ne0$, and let $E$ be the rational span of the pairs $(r_h,t_h)$. The right side $r_0$ of \eqref{eq:rank} for $\cI,E$ is positive because every type used has positive weight. Retain one $u_{Sh}$ with nonzero coefficient per $S\in\cI$ and the generators of type $*$ whose coefficient pairs form a chosen basis of $E$. Conditional on the other generators, $Dw_0$ is a translate of a surjective linear image onto the space defining $r_0$. Integration along the fibers bounds the probability of falling in the prescribed ball by
+\[
+                           C_q(\log N/N)^{r_0}.
+\]
+For fixed $q$ there are only finitely many retained maps. For each $\cI,E$ the number of lists is at most
+\[
+           (7q)^{\sum_{S\in\cI} l_S+(\dimq E)l_*}
+                       \le N^{(1-\epsilon/2)r_0}
+\]
+for large enough $q$, by \eqref{eq:rank}. On a line one coordinate distinguishes the possible pairs. Only finitely many $E$ can occur at fixed $q$, so the union bound gives the separation for all large $N$.
+
+For the rounded difference $w$ we have $\mi{D(w-w_0)}\le\|DA\|_\infty$. Choose the radius larger than $c_0+\|DA\|_\infty$. Then $\mi{Dw}\le c_0$ requires a zero list, so $w_0=0$ and $\mi w\le\|A\|_\infty$. Changing one sensor's digits with the others fixed gives a nonzero list. With the digits fixed, the kernel grid points remain distinct after rounding. Consequently
+\[
+    |\cZ_i|\ \ge\ c N^{m_i-\dim U_i}
+                       q^{l_*+\sum_{S\ni i}l_S}.
+\]
+Taking $\epsilon\downarrow0$ in successive sufficiently large ranges of $N$, increasing $q$ and then the threshold for $N$ each time, proves \eqref{eq:set} by \eqref{eq:demand}. This completes the direct coding part of Theorem~\ref{th:main}. All randomness in this construction is used to select fixed sets.
+
+\subsection{A spectral criterion and a limitation}
+For the vector example in the introduction, we apply Theorem~\ref{th:main} by evaluating \eqref{eq:rank} on the pencil $tI-\Gamma$.
+
+\begin{corollary}\label{cor:spectrum}
+Let the readings be $X,Y,X+Y$ with $(X,Y)$ nonsingular Gaussian in $\R^{2m}$, and let the target be $X+\Gamma Y$. Suppose $\Gamma$ and $\Gamma-I$ are invertible. With $d=\max_{t\in\Q}\dim\ker(\Gamma-tI)$,
+\begin{equation}\label{eq:spectral}
+             \cP=\{a\in\cC:a(\all)\ge m+d\}.
+\end{equation}
+The minimal points of $\cC$ are the permutations of $(u,m-u,m-u)$ for $0\le u\le m/2$. Such a point is attainable exactly for $u\le m-d$. In particular $\cR=\cC$ if and only if $d\le m/2$. Otherwise $\liminf_{b\to\infty}L_b((1,1,1))/b>3m/2$.
+
+If $d\le2$ and a maximizing $t$ belongs to $\{-1,1/2,2\}$, then $\cR=\cR_{\rm seq}=\cP$. With the almost sure constraint $\|\hat v-v\|\le2^{-b}$ in place of the mean squared error constraint, the same equality holds without the restriction $d\le2$.
+\end{corollary}
+\begin{proof}
+Take $Ax=(x_1+x_2-x_3,x_1+\Gamma x_2)$, $Bv=(0,v)$ and $D$ the first projection. Then $r(\{i\})=0$ and $r(S)=m$ for $|S|\ge2$. Order the budgets as $u=a_{(1)}\le a_{(2)}\le a_{(3)}$. If $u\le m/2$, both other budgets are at least $m-u$, and equality in both gives a minimal point. If $u>m/2$, all three budgets can be reduced to $m/2$.
+
+The $U_i$ have pairwise zero intersection, so \eqref{eq:rank} requires $z_S=0$ for $|S|>1$. We have
+\[
+       L_*=\{((-\Gamma y,-\Gamma y),(y,\Gamma y)):y\in\R^m\}.
+\]
+The line $\Q(1,t)$ gives rank $\rank(tI-\Gamma)$ and $\Q(0,1)$ gives $m$. The plane and each singleton give the entire projected space. It follows that the program reduces to the existence of $z=z_*$ with
+\begin{equation}\label{eq:spectralone}
+           0\le z\le m-d,\qquad
+             2z+\sum_i(m-a_i-z)_+\le m .
+\end{equation}
+Indeed the positive parts are the smallest permissible singleton weights.
+
+For $a\in\cC$, expanding the positive parts by maximizing over subsets shows that the second inequality of \eqref{eq:spectralone} is equivalent to
+\[
+             z\le m/2,\qquad z\le a_i\ (i\in\all),\qquad
+             z\ge 2m-a(\all).
+\]
+The two-element subsets give exactly the pair cuts. These cuts also imply $a(\all)\ge3m/2$ and $a(\all)+a_i\ge2m$. Thus $z=(2m-a(\all))_+$ works precisely when $a(\all)\ge m+d$, proving \eqref{eq:spectral}. Theorem~\ref{th:main} gives the minimal points that are attainable. The sum price exposes the symmetric point alone, so Corollary~\ref{cor:prices} gives the strict gap.
+
+For the last assertion we calculate $\rho$ in \eqref{eq:crossrank}. Write each supported change by its first two components. For each $k$ the following pairs give all possibilities subject to the last column vanishing.
+\[
+\begin{array}{c|ccc}
+ k&u&w&Fu+Fw\\ \hline
+ 3&(z,0)&(0,z)&(I+\Gamma)z\\
+ 2&(-z,z)&(0,z)&(2\Gamma-I)z\\
+ 1&(z,-z)&(z,0)&(2I-\Gamma)z .
+\end{array}
+\]
+In every row the map $z\mapsto Fu$ is injective. Thus $\rho$ is the largest eigenspace dimension at $-1,1/2,2$. When $\rho=d\le2$, \eqref{eq:cross} gives the sum constraint of \eqref{eq:spectral} for every $a\in\cR_{\rm seq}$. Theorem~\ref{th:main} gives uniform achievability throughout $\cP$. Under an almost sure error bound \eqref{eq:cross} uses the full $\rho$, so $\rho=d$ suffices.
+\end{proof}
+
+When $\rho=d>2$, the crossing argument in \eqref{eq:cross} gives the lower bound $m+2$ on the sum coefficient under mean squared error. Under the almost sure error constraint it gives $m+d$.
+
+For the two diagonals in the introduction take $\xi=(X,Y)$ as the state in the realization after \eqref{eq:lqg}. Projection $(X,Y,X+Y)\mapsto(X,Y)$ recovers the state linearly, as required by \cite[Condition~1]{LTK}. Both models have $m=3$, with rank zero on singletons and rank three on each pair and the full set. At unit prices the nested weights in \cite[eq.~(9)]{LTK} reduce to $\alpha_{\all}=1$, giving $3b+O(1)$. For either conditioning in \eqref{eq:dualinfo}, weight $1/2$ on each pair matches the symmetric cut budget $(3/2,3/2,3/2)$, giving $9b/2+O(1)$.
+
+For $\Gamma=\diag(2,3,4)$, $d=\rho=1$ and $\cR=\cC$. The symmetric budget passes with $z_*=3/2$ and all $z_S=0$. By Theorem~\ref{th:main} for algebraic data and the pair bounds in \eqref{eq:information}, $L_b((1,1,1))=9b/2+O(1)$.
+
+For $\Gamma=\diag(2,2,3)$, $d=\rho=2$. Now \eqref{eq:spectral} and the lower bound \eqref{eq:cross} give
+\[
+ \cR=\cR_{\rm seq}=\cP=\{a\in\cC:a(\all)\ge5\}
+\]
+by Corollary~\ref{cor:spectrum}. The segment from $(0,3,3)$ to $(1,2,2)$ is attainable. Continuing toward the symmetric point gives excluded points as soon as the first coordinate exceeds one. At $(1,2,2)$ take $z_*=z_{\{1\}}=1$ with all other weights zero. Failure of the rank test at the symmetric point gives a strict gap by \eqref{eq:gap}. To compute its size, we combine the code at $(1,2,2)$ from Theorem~\ref{th:main} with the crossing bound $(3+2)b-O(1)$ in \eqref{eq:cross}. Thus $L_b((1,1,1))=5b+O(1)$, exceeding \eqref{eq:dualinfo} by $b/2+O(1)$ even with conditioning on the actual outside words.
+
+For $m=1$, $\Gamma=3$, the program requires $\sum_i a_i\ge2$. At prices $(2,1,1)$ the cut minimum is two, attained by $(0,1,1)\in\cP$. The point $(1/4,3/4,3/4)$ on the same minimizing face is minimal but unattainable by Corollary~\ref{cor:spectrum}. Thus sharpness at a price need not imply attainability throughout its minimizing face.
+
+Away from the minimal points even the sum constraint of the program can fail for actual codes. Still with $m=1$, $\Gamma=3$, the budget
+\begin{equation}\label{eq:thirteen}
+                   a=(15/32,47/64,47/64),\qquad a(\all)=31/16
+\end{equation}
+is attainable. Take integers $L>c_0$, $N=L13^n$ and let
+\[
+ \cZ_i=\left\{L c_i\sum_{j=0}^{n-1}13^j d_j:0\le d_j<k_i,\ d_j\in\Z\right\},
+ \quad c=(3,1,2),\quad k=(4,2,2).
+\]
+For single-digit differences $\alpha,\beta,\gamma$ before multiplication,
+\[
+  |3\alpha+\beta-2\gamma|\le 12,\qquad
+  3\alpha+\beta-2\gamma=0
+           \ \Longrightarrow\ \beta=-\gamma,\quad\alpha=\gamma .
+\]
+Indeed $3$ divides $\beta+\gamma$, of magnitude at most two. For $w\in I-I$ with $\mi{Dw}\le c_0$, the first component vanishes by divisibility by $L$. Reducing modulo 13 and iterating gives $\alpha=\gamma=-\beta$ at each digit. Each digit then contributes $3\alpha+3\beta=0$ before scaling to the second component of $w$. Thus $w=0$ in \eqref{eq:set}, leaving only $Ae$ in $NA(x-x')=w+Ae$.
+
+Since $|\cZ_i|=k_i^n$, taking $n\log 13=b+O(1)$ with a fixed guard in \eqref{eq:covercost} yields $R_i\le(1-\log_{13}k_i)b+O(1)$. The coefficients lie strictly below \eqref{eq:thirteen} since $13^{17}<2^{64}$. Their sum is $3-\log_{13}16<31/16$.
+
+\subsection{A quantitative bound for rational eigenvalues}
+A large eigenspace at a rational eigenvalue can increase the required sum even when \eqref{eq:cross} gives no improvement. We give a lower bound in terms of the three pair slacks and the dimension of the eigenspace.
+
+\begin{proposition}\label{prop:quant}
+Under the hypotheses of Corollary~\ref{cor:spectrum} let $t$ be a rational eigenvalue with $d_t=\dim\ker(\Gamma-tI)$. Let $-p/q$ be the following negative number in lowest terms, with $p,q>0$.
+\[
+   t\quad(t<0),\qquad 1-t\quad(t>1),\qquad 1-1/t\quad(0<t<1).
+\]
+Put $c_n=\min\{2n-1,5\lfloor\log n\rfloor\}$ for positive integers $n$. For a policy at precision $b$ let
+\[
+ \sigma_i=\Big(\sum_{j\ne i}R_j-mb\Big)_+,\qquad
+ \Sigma=\sum_i\sigma_i,\qquad \tau=\min_{i\ne j}(\sigma_i+\sigma_j).
+\]
+Then
+\begin{equation}\label{eq:quant}
+ (m+d_t)b-\sum_i R_i
+ \le \tau+\min\{(pq-1)\Sigma,(c_p+c_q)\tau\}+O(1).
+\end{equation}
+\end{proposition}
+
+Appendix~\ref{sec:quant} compares two linear combinations up to a vector whose matrix has kernel $\ker(\Gamma-tI)$. The entropy bound $(m-d_t)b+O(1)$ for that rounded vector accounts for the coefficient $2m-(m-d_t)=m+d_t$ in \eqref{eq:quant}.
+
+For $a\in\cR_{\rm seq}$ put $s_i=(\sum_{j\ne i}a_j-m)_+$, $S_0=\sum_i s_i$ and $t_0=\min_{i\ne j}(s_i+s_j)$. Moving $\sum_i R_i$ to the right of \eqref{eq:quant} gives a nondecreasing function of the lengths up to a uniform additive constant. Dividing by $b$ and using $R_i/b\le a_i+o(1)$ gives
+\[
+ m+d_t\le a(\all)+t_0+\min\{(pq-1)S_0,(c_p+c_q)t_0\}.
+\]
+The additive constant contributes $O(1/b)$. The pair cuts allow us to drop the positive parts and expand the minima into linear inequalities.
+
+Fix a minimal $a$ with $m+d_t>a(\all)$. For any policy put $e_b=\max_i(R_i-a_i b)_+$. Two pair cuts are tight at $a$, so $\tau\le4e_b$. Since $\sum_i R_i\le a(\all)b+3e_b$, the second term in the minimum of \eqref{eq:quant} gives
+\[
+          e_b\ge\frac{m+d_t-a(\all)}{7+4(c_p+c_q)}\,b-O(1).
+\]
+
+For the sum alone, write $L_b=L_b((1,1,1))$. By the pair cuts, $\Sigma=2\sum_i R_i-3mb+O(1)$ and $\tau\le 2\Sigma/3$. Thus
+\[
+ L_b\ge \left(\frac{3m}{2}+
+ \frac{(d_t-m/2)_+}{7/3+2\min\{pq-1,2(c_p+c_q)/3\}}\right)b-O(1).
+\]
+For $m=1$, $\Gamma=3$ we have $(p,q)=(2,1)$. Combining this lower bound with the sum of the three coefficients $1-\log_{13}k_i$ for $k=(4,2,2)$ gives
+\[
+        \frac{21}{13}b-O(1)\le L_b\le (3-\log_{13}16)b+O(1).
+\]
+The number $21/13$ also occurs in Sun's finite-field comparison \cite[Remark~5]{Sun}. These bounds leave the exact leading sum for the real example open.

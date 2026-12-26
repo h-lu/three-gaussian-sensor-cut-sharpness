@@ -1,0 +1,148 @@
+\section{Rates and the rank criterion}\label{sec:model}
+
+We begin with a linear target. Completing the square in a one-step control problem will then give exactly this estimation problem with a fixed quadratic error norm.
+
+\subsection{The operational region}
+Let $x=(x_1,x_2,x_3)$ be centered Gaussian with support a linear subspace $\cX$ of $W=\bigoplus_{i=1}^3 W_i$, where $W_i=\R^{m_i}$. We discard linearly redundant coordinates within each reading, so $\pr_i\cX=W_i$. This permits $m_i=0$. The target is $v=F x$, with $F:\cX\to\R^s$ linear and onto. Redundant target coordinates can be restored by a fixed linear map.
+
+Before sampling, all terminals know the precision $b$ and each sensor's alphabet, an at most countable prefix-free set of nonempty finite binary words. These alphabets are part of the policy and may vary with $b$. Sensor $i$ sees only $x_i$ and sends one word $M_i$ from its set. The decoder receives all three words and outputs $\hat v$. The conditional law given $x$ has the form
+\begin{equation}\label{eq:policy}
+     \prod_{i=1}^3 \kappa_i(d\omega_i\mid x_i)\ q(d\hat v\mid \omega_1,\omega_2,\omega_3).
+\end{equation}
+We realize the kernels using private random seeds, mutually independent and independent of $x$. No encoder receives feedback. All maps and kernels are measurable. Write $R_i=\E\ell(M_i)<\infty$ for expected word lengths.
+
+\begin{definition}\label{def:regions}
+At precision $b$ require $\E\|\hat v-v\|^2\le 2^{-2b}$. A nonnegative vector $a$ belongs to $\cR$ if there are policies at every sufficiently large $b$ with
+\begin{equation}\label{eq:rates}
+                   R_i\le a_i b+o(b)\qquad(i\in\all).
+\end{equation}
+Write $\cR_{\rm seq}$ for the region obtained by requiring such policies only along some sequence $b\to\infty$. With
+\[
+  \cX_S=\{x\in\cX:x_{\bar S}=0\},\qquad r(S)=\dim F\cX_S,
+\]
+define the cut region $\cC=\{a\in\R^3:a(S)\ge r(S)\text{ for all }S\subseteq\all\}$. A point $a\in\cC$ is \emph{minimal} if $a'\in\cC$ and $a'\le a$ coordinatewise imply $a'=a$. Write $\cmin$ for all such points.
+\end{definition}
+
+The singleton bounds include nonnegativity. A cut $S$ is \emph{tight} at $a$ if $a(S)=r(S)$. A point of $\cC$ is minimal precisely when its tight cuts cover $\all$. Indeed a coordinate outside their union can be reduced slightly, and a coordinate inside it cannot be reduced without increasing another. Every vertex is minimal since its tight incidence rows span $\R^3$. Replacing the error norm by an equivalent norm changes the required $b$ by at most a constant. Thus the two leading regions, and the property of having $O(1)$ in place of $o(b)$, are unchanged. We may take $b$ integral, rounding up for constructions and down for converses.
+
+\subsection{Quadratic control and information inequalities}
+In the model of \cite[Section~II]{LTK} with one decision, let the state be $\xi$, the next state $G\xi+Hu+w$ and the raw observations $C_i\xi+\eta_i$. The state, $w$ and the joint vector of sensor noises are independent centered Gaussians. The state covariance is positive definite and the noise covariances may be singular. We use the local coordinates $x_i$ of the observations. To realize the kernels in \cite[eqs.~(3)--(4)]{LTK}, we draw the vector of all private seeds, including the decoder's, independently of $(\xi,w,\eta_1,\eta_2,\eta_3)$. For $Q,R\succ0$ the cost is
+\[
+ J=\E\big[\|Q^{1/2}(G\xi+Hu+w)\|^2+\|R^{1/2}u\|^2\big].
+\]
+Put $K=R+H^\top QH$ and $u_0=-K^{-1}H^\top QG\,\E[\xi\mid x]$. Then
+\begin{equation}\label{eq:lqg}
+          J-J(u_0)=\E\|K^{1/2}(u-u_0)\|^2.
+\end{equation}
+Indeed, given $x$ and the private seeds, the action is fixed and the conditional means of $\xi$ and $w$ are $\E[\xi\mid x]$ and zero. Thus the linear term in $u-u_0$ vanishes in conditional expectation. Gaussian regression gives a linear $u_0$ on $\cX$. In orthonormal coordinates of the range of $K^{1/2}u_0$ we take this vector as $v$. Projecting $K^{1/2}u$ to that range reduces error, and any estimate in the range gives an action. Quantizing the observations arbitrarily finely gives finite expected lengths at each precision, so $J(u_0)$ is the infimum over prefix policies. Conversely one can realize any such target by mapping a nonsingular Gaussian state linearly onto $\cX$ with the prescribed law, using noiseless readings and $w=0$. Embed the target isometrically in the state space, take $H=Q=R=I$ and set $G\xi=-\sqrt{2}\,v$. Then $K^{1/2}u_0=v$.
+
+For each policy we compare the choices of conditioning in \cite[Theorem~1 and Remark~1]{LTK}, extending the two-encoder comparison to all seven cuts. Put
+\[
+ I_S^{\rm obs}=I(x_S;\hat v\mid x_{\bar S}),\qquad
+ I_S^{\rm msg}=I(x_S;\hat v\mid M_{\bar S}).
+\]
+Replacing an action by its projected estimate can only decrease either information quantity. Conversely the linear embedding of estimates into actions preserves both.
+
+\begin{proposition}\label{prop:info}
+At the required error, simultaneously for all $S$,
+\begin{equation}\label{eq:information}
+       r(S)b-O(1)\le I_S^{\rm obs}\le I_S^{\rm msg}
+                     \le \sum_{i\in S}R_i.
+\end{equation}
+There are prefix policies with finite expected lengths satisfying $I_S^{\rm msg}\le r(S)b+O(1)$ for all $S$.
+\end{proposition}
+\begin{proof}
+Given $x_{\bar S}$, the target has a Gaussian residual of rank $r(S)$ with fixed covariance, because the Gaussian law is nonsingular on $\cX$. In coordinates of that residual the conditional differential entropy is constant. The entropy given also $\hat v$ is at most $-r(S)b+O(1)$ by the Gaussian entropy bound for the error. If the posterior lacks a density with positive probability on these coordinates, the information is infinite. Rank zero is immediate. By \eqref{eq:policy},
+\[
+ I_S^{\rm msg}= I(x;\hat v\mid M_{\bar S})
+       \ge I(x_S;\hat v\mid x_{\bar S},M_{\bar S})
+       \ge I_S^{\rm obs}.
+\]
+Here $\hat v$ is independent of $x_{\bar S}$ given $x_S,M_{\bar S}$, and $M_{\bar S}$ is independent of $x_S$ given $x_{\bar S}$. The upper bound follows from $H(M_S)\le\sum_{i\in S}R_i$ by the prefix property.
+
+For the final assertion, quantize every reading coordinate on a mesh $\epsilon=c2^{-b}$ and send the signed indices by prefix codes, using a fixed bit at an empty sensor. Extend $F$ linearly to $W$, apply it to the quantized readings, and add independent $N(0,\epsilon^2 I_s)$ noise. A sufficiently small constant $c>0$ ensures the error bound. In the $s-r(S)$ directions orthogonal to $F\cX_S$, the true target is a fixed linear function of $x_{\bar S}$. Given $M_{\bar S}$ these coordinates of $\hat v$ have mean squared prediction error $O(\epsilon^2)$, and the other coordinates have bounded second moments. Thus the conditional differential entropy of $\hat v$ is at most $(s-r(S))\log\epsilon+O(1)$. Given all readings it equals $s\log\epsilon+O(1)$. Subtraction proves the assertion.
+\end{proof}
+
+In particular $\cR\subseteq\cR_{\rm seq}\subseteq\cC$. We can also compute the best lower bound from nonnegative combinations of these information terms. Write $\cS$ for the seven nonempty subsets of $\all$. For prices $p\in\R^3_+$ let
+\[
+   \cA(p)=\{\alpha\in\R_+^{\cS}:\ \textstyle\sum_{S\ni i}\alpha_S\le p_i
+                                        \text{ for each }i\}.
+\]
+With either $I_S=I_S^{\rm msg}$ or $I_S=I_S^{\rm obs}$ we have
+\begin{equation}\label{eq:dualinfo}
+ \sup_{\alpha\in\cA(p)}\ \inf_{\E\|\hat v-v\|^2\le 2^{-2b}}
+             \sum_{S\in\cS}\alpha_S I_S
+            =b\min_{a\in\cC}p^\top a+O(1).
+\end{equation}
+The infimum is over policies \eqref{eq:policy} with finite expected lengths and no individual length budgets. Proposition~\ref{prop:info} gives $b\sum_S\alpha_S r(S)+O(1)$ for the inner infimum, uniformly on $\cA(p)$. Linear programming duality gives \eqref{eq:dualinfo}.
+
+The policy class $\Gamma^*$ defined just before \cite[eq.~(9)]{LTK} consists at $T=1$ of all kernels from joint readings to actions. After relabeling so that $0=p_0\le p_1\le p_2\le p_3$, the objective in that equation uses only the nested weights $\alpha_{\{i,\ldots,3\}}=p_i-p_{i-1}$. At unit prices only the full set occurs. Under $J\le J(u_0)+2^{-2b}$ the observation-conditioned infimum over $\Gamma^*$ is again $b\sum_S\alpha_S r(S)+O(1)$ for these weights. The Gaussian residual lower bound applies to every joint kernel. The matching policy in Proposition~\ref{prop:info} sends every quantized reading and adds Gaussian noise at the decoder. We next seek policies that meet prescribed budgets on the individual word lengths.
+
+\subsection{The eight weights}
+To see which local readings may share a word, we study differences on the graph of $F$. Represent this graph by independent equations
+\begin{equation}\label{eq:AB}
+     Ax=Bv,\qquad A=[A_1\ A_2\ A_3]:W\to P,\qquad
+                  B:\R^s\to P .
+\end{equation}
+Thus the rows of $[A\ {-B}]$ form a basis of the annihilator of the graph. The map $B$ is injective by uniqueness of $v$, and $A$ is onto since $F$ is onto and the rows are independent. Let $D:P\to P/\im B$ be the quotient, expressed in any coordinates. In particular
+\begin{equation}\label{eq:cuts}
+   \ker(DA)=\cX,\quad U_i=\im A_i,\qquad
+   r(S)=\dim\left(\im B\cap\sum_{i\in S}U_i\right).
+\end{equation}
+Indeed the possible $Bv$ produced on $S$ are exactly the vectors in this intersection.
+
+For a nonempty $S\subseteq\all$ a vector in $\bigcap_{i\in S}U_i$ can occur at every sensor in $S$. A second way for the sensors' contributions to depend on each other is for two vectors at sensors 1 and 2 to have their sum at sensor 3. We use weights for both possibilities.
+
+\begin{definition}\label{def:program}
+For $S\in\cS$ put
+\[
+ L_S=\bigcap_{i\in S} U_i,\qquad
+ L_*=\{(x,y)\in U_1\times U_2:x+y\in U_3\}.
+\]
+For each rational subspace $E\le\Q^2$ set
+\[
+ L_*(E)=\spn_{\R}\{r x+t y:(r,t)\in E,\ (x,y)\in L_*\}.
+\]
+The region $\cP$ consists of all $a\in\R^3_+$ for which there are nonnegative real $z_S$ $(S\in\cS)$ and $z_*$ satisfying
+\begin{align}
+ z_*+\sum_{S\ni i}z_S&\ge\dim U_i-a_i
+                            &&(i\in\all),\label{eq:demand}\\
+ (\dimq E)z_*+\sum_{S\in\cI} z_S
+       &\le\dim D\left(L_*(E)+\sum_{S\in\cI}L_S\right)
+                            &&(\cI\subseteq\cS,\ E\le\Q^2).\label{eq:rank}
+\end{align}
+\end{definition}
+
+The empty collection is included. Bases in \eqref{eq:AB} and \eqref{eq:cuts} only change coordinates, leaving all these dimensions invariant. For each $\cI$ and dimension of $E$ one needs just the smallest right side of \eqref{eq:rank}. On lines $\Q(1,t)$ this is the least rank at rational $t$ of a matrix with constant and affine columns, also testing $\Q(0,1)$ separately. A nonzero minor of generic maximal size gives finitely many possible exceptional roots. We test its rational roots and one rational nonroot. A pencil of rank zero needs no exceptions. For algebraic entries we can expand the minor in a rational basis of a number field and take common rational roots of the coefficient polynomials. Thus $\cP$ is a rational polyhedron. Its computation from exact algebraic entries of \eqref{eq:AB} requires no covariance data beyond the support. For general real entries this procedure presumes exact rank and rational-root tests. The accompanying matrix parser accepts rational data. Appendix~\ref{sec:interval} gives an implementation by ten inequalities in $z_*$.
+
+\begin{theorem}\label{th:main}
+For three Gaussian vector sensors and one linear target as in Definition~\ref{def:regions},
+\begin{equation}\label{eq:theorem}
+ \cP\subseteq\cR\subseteq\cR_{\rm seq}\subseteq\cC,\qquad
+             \cR_{\rm seq}\cap\cmin=\cP\cap\cmin .
+\end{equation}
+If $a_i=0$ or $a_i\ge m_i$ for at least one $i$, then $a\in\cR_{\rm seq}$ also implies $a\in\cP$. Every $a\in\cP$ is attainable by deterministic local prefix codes with uniform error $\|\hat v-v\|\le 2^{-b}$ on $\cX$. If \eqref{eq:AB} can be written with real algebraic entries, these codes can satisfy $R_i\le a_i b+O(1)$.
+\end{theorem}
+
+Section~\ref{sec:codes} proves the first inclusion. For the converse, Sections~\ref{sec:entropy}--\ref{sec:local} treat minimal points and Section~\ref{sec:prices} treats zero and full budgets. Section~\ref{sec:algebraic} proves the bounded overhead assertion.
+
+To ask about just one combination of lengths, for $p\in\R^3_+$ put
+\[
+     L_b(p)=\inf_{\E\|\hat v-v\|^2\le2^{-2b}}\sum_i p_i R_i,\qquad
+     \cF_p=\operatorname*{arg\,min}_{a\in\cC}p^\top a .
+\]
+The infimum is over the prefix policies in \eqref{eq:policy}. To identify the face $\cF_p$ one needs exact comparisons of costs at the rational vertices of $\cC$ and zero tests for the prices. Algebraic prices suffice.
+
+\begin{corollary}\label{cor:prices}
+The equality $\cR=\cC$ holds if and only if every vertex of $\cC$ belongs to $\cP$. For every $p\in\R^3_+$,
+\begin{equation}\label{eq:gap}
+       \liminf_{b\to\infty} L_b(p)/b=\min_{a\in\cC}p^\top a
+            \quad\Longleftrightarrow\quad \cF_p\cap\cP\ne\varnothing .
+\end{equation}
+When the intersection is nonempty the limit exists. Otherwise the lower limit strictly exceeds the cut minimum.
+\end{corollary}
+\begin{proof}
+The vertex criterion follows from \eqref{eq:theorem} because $\cC$ is the convex hull of its vertices plus the nonnegative orthant, and $\cP$ is convex and upward closed. A point of $\cF_p\cap\cP$ gives the upper bound in \eqref{eq:gap}, with the lower bound from \eqref{eq:information}. For strictly positive prices, equality in the lower limit gives a bounded sequence of normalized lengths with weighted sums tending to the cut minimum. A limit point belongs to $\cF_p\cap\cR_{\rm seq}$. Since all of $\cF_p$ is minimal, \eqref{eq:theorem} gives the desired membership. When a price vanishes we use Proposition~\ref{prop:free} in Section~\ref{sec:prices}, which computes the optimum to within $O(1)$ even if the cuts fail.
+\end{proof}
+
+In particular, an excluded vertex gives a strict gap for some strictly positive prices. One can use the sum of the tight incidence rows there. It is positive in every coordinate and the vertex is its unique minimizer on $\cC$.

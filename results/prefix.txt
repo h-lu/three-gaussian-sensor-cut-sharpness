@@ -1,0 +1,12 @@
+three, b=63, zero input: [132, 132, 132]
+three: 2 layers, coefficients 3/2, 3/2, 3/2, relation modulus 7, decoder divisor 817020.
+repeated: 3 layers, coefficients 1/3, 1/3, 1/3, relation modulus 5, decoder divisor 7258.
+two: 2 layers, coefficients 1/2, 1/2, 0, relation modulus 11, decoder divisor 31.
+one: 1 layers, coefficients 1, 0, 0, relation modulus 1, decoder divisor 1.
+endpoint: 1 layers, coefficients 1, 1, 0, relation modulus 7, decoder divisor 1.
+conditional: 1 layers, coefficients 1, 0, 0, relation modulus 7, decoder divisor 1.
+duplicate target: 1 layers, coefficients 1, 0, 0, relation modulus 1, decoder divisor 1.
+empty: 1 layers, coefficients 0, 0, 0, relation modulus 1, decoder divisor 1.
+zero: 1 layers, coefficients 0, 0, 0, relation modulus 7, decoder divisor 1.
+1512 exact paths at (0, 1, 7, 16, 63, 150), 3 modulus adjustments.
+Three negative construction checks passed. Failure alone need not exclude a rate.

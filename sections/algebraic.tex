@@ -1,0 +1,130 @@
+\section{Bounded overhead for algebraic data}\label{sec:algebraic}
+
+We have proved the leading-rate assertions in Theorem~\ref{th:main}. For algebraic data we can dispense with the losses in the random construction of Section~\ref{sec:codes}. We first solve an exact linear computation problem. Its copies will correspond to different precisions of the same physical sample.
+
+Assume \eqref{eq:AB} is defined over a number field $\K\subset\R$ of degree $d_K$ over $\Q$. Choose $D$ over $\K$ as well. In an \emph{exact rational-linear code} on $l\ge1$ formal copies, sensor $i$ observes its part of $l$ arbitrary $\K$-valued solutions of \eqref{eq:AB} and reports $s_i$ rational coordinates by a $\Q$-linear map. A $\Q$-linear decoder must give all the target coordinates exactly. The inputs are formal variables with no distribution. Let $\cR_l^{\rm lin}$ consist of the vectors $(s_i/(l d_K))_{i=1}^3$ of all such codes on $l$ copies.
+
+For instance, take the readings $X,Y,X+Y$ and the target $X+\sqrt2\,Y$ over $\Q(\sqrt2)$. Write the readings as $a+b'\sqrt2,c+d\sqrt2,e+f\sqrt2$. On one copy the three rational reports $a,d,e+f$ suffice, since
+\[
+              X+\sqrt2\,Y=(a+2d)+(e+f-a-d)\sqrt2 .
+\]
+Each rate is $1/2$. When the three sensors round real readings separately, the third rounded value may differ from the sum of the first two. The construction below recovers this discrepancy at bounded cost.
+
+\begin{theorem}\label{th:field}
+The region of exact rational-linear computation satisfies
+\[
+ \overline{\bigcup_{l\ge1}\big(\cR_l^{\rm lin}+\R_+^3\big)}=\cP .
+\]
+Every rational $a\in\cP$ dominates a vector in $\cR_l^{\rm lin}$ for some finite $l$. Every real $a\in\cP$ admits deterministic prefix codes on one Gaussian input with uniform error at most $2^{-b}$ and expected lengths at most $a_i b+O(1)$.
+\end{theorem}
+
+\subsection{Injectivity on several copies}\label{sec:matrix}
+As in Section~\ref{sec:codes}, each generator of type $S$ contributes one aggregate coefficient and each of type $*$ contributes two. We need the map from these rational coefficients to the sum projected by $D$ to be injective. Using several copies lets us choose the generators to achieve this.
+
+Ivanyos, Qiao and Subrahmanyam \cite[Section~5.3]{IQS} discuss block enlargements and deficient image dimensions in noncommutative rank. We prove the rectangular case needed here over $\Q$ with an explicit enlargement bound.
+
+\begin{lemma}\label{lem:matrix}
+Let $\cM\subseteq\operatorname{Hom}(\Q^n,\Q^r)$ be a rational matrix space with
+\begin{equation}\label{eq:hall}
+       \dimq\cM V\ge\dimq V \qquad(V\le\Q^n),
+      \qquad \cM V=\spn_{\Q}\{Mv:M\in\cM,\ v\in V\}.
+\end{equation}
+For each integer $k>n^2$ there is an injective $k$-by-$k$ block matrix whose blocks belong to $\cM$.
+\end{lemma}
+\begin{proof}
+We first pass to the reals, then use induction to handle equality in \eqref{eq:hall}. Under the diagonal action on several copies, \eqref{eq:hall} still holds. Project a subspace onto the first copy and apply the inequality to that projection and inductively to the kernel of the projection. The image of this kernel lies in the kernel of the first projection on the output. Expanding coordinates in a common rational basis of their span therefore proves \eqref{eq:hall} for every finite-dimensional rational subspace of $\R^n$.
+
+To pass to real subspaces we use the following observation. For a finite list $c=(c_1,\ldots,c_h)$ of reals, take monomials of total degree at most $j$ and put
+\[
+ \cD_j(c)=\spn_\Q\{c^\alpha:\alpha\in\Z_{\ge0}^h,\ |\alpha|\le j\},
+ \qquad d_j=\dimq\cD_j(c)\qquad (j\ge0).
+\]
+These spaces contain $1$ and $c_i\cD_j(c)\subseteq\cD_{j+1}(c)$. Since $1\le d_j\le\binom{j+h}{h}$ and $d_j$ is nondecreasing, some subsequence has $d_{j+1}/d_j\to1$. Otherwise the dimensions would grow at least exponentially.
+
+For a real subspace $V$ choose bases $(v_a)$ of $V$ and $(w_i)$ of $W'=\spn_\R\{Mv:M\in\cM,\ v\in V\}$. Take for $c$ all coordinates of $Mv_a$ in $(w_i)$ for $M$ in a rational basis of $\cM$. Then $V_j=\sum_a\cD_j(c)v_a$ satisfies $\cM V_j\subseteq\sum_i\cD_{j+1}(c)w_i$. The rational inequality gives
+\[
+      d_j\dim V=\dimq V_j\le\dimq\cM V_j
+                   \le d_{j+1}\dim W'.
+\]
+Dividing by $d_j$ along the subsequence proves $\dim V\le\dim W'$.
+
+We now work in the real span of the matrices, with independent parameters for each block. We prove that some full column minor is a nonzero polynomial, by induction on $n$. The case $n=0$ is immediate. If equality holds on a nonzero proper $V$, the restrictions to $V$ and the induced maps on the quotients by $V,\spn_\R\cM V$ satisfy the same dimension inequality. For the quotients subtract the equality on $V$ from the inequalities on spaces containing $V$. By induction both arrays have nonzero minor polynomials, pulled back to the original parameters. Their product is nonzero, so both arrays can be injective simultaneously. This implies injectivity on the whole space by first passing to the quotient.
+
+Otherwise consider a nonzero input, viewed as an $n$-by-$k$ matrix of rank $t$ with column space $V$. Up to a common scalar it has $t(n+k-t)-1$ parameters. One can retain the rows and columns through an invertible minor of size $t$ and normalize one nonzero entry. Annihilating this input imposes $k\dim\spn_\R\cM V$ independent linear equations on the block parameters, since the rows of blocks vary independently. This is at least $kt$ for $t=n$ and at least $k(t+1)$ for $t<n$. Both bounds exceed the input parameter count.
+
+For each choice of input chart and independent pivots, solving these equations expresses the bad parameters as a subset of the image of a rational map from a space of smaller dimension. Such images have Lebesgue measure zero by covering the domain with countably many compact boxes avoiding the denominators, on each of which the map is Lipschitz. Finitely many charts and pivots suffice. Thus a full minor polynomial is nonzero. Rational parameters can be chosen off its zero set by density.
+\end{proof}
+
+\subsection{From weights to an exact linear code}
+We prove the formal coding assertions of Theorem~\ref{th:field} in both directions. The rational directions in \eqref{eq:rank} appear here because the two inputs associated with $L_*$ are rational scalars.
+
+Suppose $a\in\cP$ is rational. Choose rational feasible weights, possible by the finite rank description, and an integer $l$ with $n_\nu=l d_K z_\nu$ integral for all eight types. Write $g_S=1$ and $g_*=2$. In Lemma~\ref{lem:matrix} take the domain and codomain
+\[
+          \bigoplus_\nu(\Q^{g_\nu})^{n_\nu}
+                      \longrightarrow (\K^{\rank D})^{l}
+\]
+in rational coordinates. Each block from one input occurrence to one output copy varies independently. Its possible maps are
+\[
+ \begin{array}{ll}
+     c\mapsto c D u,          &u\in L_S(\K),\\
+     (c,e)\mapsto D(c x+e y),&(x,y)\in L_*(\K),
+ \end{array}
+\]
+where $(\K)$ indicates the points over $\K$.
+
+Given a rational domain subspace $V$, let $\cI$ consist of the types $S$ for which $V$ has nonzero projection on at least one occurrence. Let $E$ be the sum of its projections to the occurrences of type $*$. Then
+\[
+ \dimq V\le \sum_{S\in\cI} n_S+n_*\dimq E,\qquad
+ \dimq\cM V=l d_K\dim D\left(\sum_{S\in\cI}L_S+L_*(E)\right).
+\]
+The second identity holds since each block may act alone, and the indicated image spaces have bases over $\K$. Thus \eqref{eq:rank} implies \eqref{eq:hall}. Multiplying $l$ and all $n_\nu$ by the same factor from Lemma~\ref{lem:matrix} gives one injective choice, with exactly the same allowed block structure.
+
+Use the chosen vectors across the enlarged $l$ copies. For each generator of type $S$ give the same vector to all $i\in S$. For each generator of type $*$ give $x,y,x+y$ to sensors $1,2,3$, respectively. Take local lifts through $A_i$ over $\K$. Sensor $i$ uses as encoding kernel the rational span of its lifts plus the entire local kernel of $A_i$ across the copies.
+
+The lifts at sensor $i$ are independent over $\Q$ modulo that kernel of $A_i$. A nonzero relation at just one sensor would give a nonzero input to the injective projected matrix with zero output. In particular, a coefficient on $x+y$ gives two equal input coefficients. Thus the number of rational coordinates of the local quotient is
+\[
+       l d_K\dim U_i-\sum_{S\ni i}n_S-n_*\le l d_K a_i
+\]
+by \eqref{eq:demand}. Each sensor reports these coordinates.
+
+For a supported difference with zero reports, its image under the copies of $A$ is a sum of the chosen generators. For type $S$ we sum the coefficients from $i\in S$. For type $*$ the local coefficients $c_1,c_2,c_3$ give $(c_1+c_3,c_2+c_3)$. The sum projects to zero by \eqref{eq:cuts}, so injectivity gives zero aggregate coefficients. Hence $B\Delta v=0$ in each copy and the targets agree. The induced rational-linear map on the report image extends to a decoder.
+
+Conversely, let $Y_i$ be the image of the local kernel of any exact code under the $l$ copies of $A_i$. The copies of $D$ are injective on $\sum_iY_i$, since a vector there with zero projection arises from a supported difference with zero reports and hence zero targets. Now $\dimq Y_i/(l d_K)\ge\dim U_i-s_i/(l d_K)$. By the rational version of \eqref{eq:subspaces} and upward closure, $\cR_l^{\rm lin}\subseteq\cP$. The latter is a closed rational polyhedron, so density of its rational points and the construction above give the asserted equality.
+
+\subsection{Implementing the code on one sample}
+We will identify the discrepancy in each rounded relation from a residue of fixed bit length. To bound the field norm of the difference between two possible discrepancies, we need to control the rounding in every embedding of $\K$. Write $\sigma_1$ for the given embedding. Choose an algebraic integer $\alpha$ with $\K=\Q(\alpha)$ and use the power basis of $\cL=\Z[\alpha]$. Such a generator is obtained by taking a rational linear combination of finitely many generators that separates the $d_K$ embeddings, then multiplying by a common denominator to make it integral. The finitely many forbidden equalities are proper linear conditions on the combination.
+
+Embed $\cL$ using the real embeddings and one from each conjugate pair, writing complex coordinates by real and imaginary parts. This is a lattice since the embedding matrix in the power basis is invertible by the Vandermonde determinant. For an integer $Q\ge2$ rescale the first coordinate by $Q^{d_K-1}$ and every other coordinate by $Q^{-1}$. The covolume is unchanged. Every nonzero vector has length at least one because the product of embedding magnitudes, counting complex coordinates twice, is unchanged. Before scaling it is the absolute determinant of multiplication on $\cL$, a positive integer. The covering radius is bounded uniformly in $Q$. Indeed a lattice Voronoi cell has the fixed covolume and contains the ball of radius $1/2$ about its center. The convex hull of this ball and a point at distance $D_0\ge1$ has volume at least a fixed positive multiple of $D_0$.
+
+\begin{proof}[Completion of Theorem~\ref{th:field}]
+We describe a refinement that uses a fixed exact code of $l$ copies, with $s_i$ rational reports from sensor $i$. Suppose the decoder has a target estimate of error at most $1/S$ in maximum norm, where $S\ge1$ is prescribed. We can obtain the initial estimate at $S=1$ from local readings rounded on a fixed fine mesh and sent by signed prefix codes, at bounded expected lengths.
+
+\para{Step 1. Integer coordinates}
+Choose a matrix $H$ over $\cL$ with $\ker H=\cX$ and a matrix $J$ over $\cL$ with $Jx=zv$ on $\cX$, for a fixed positive integer $z$. These follow by clearing denominators in $DA$ and a linear extension of the target over $\K$. In the power basis these maps on $\K$-points have integer matrices. Write $H_l,J_l$ for the repeated integer matrices on $l$ copies. Clear denominators separately in each encoding row to obtain a joint integer matrix $E$ whose rows are local. Exactness implies the integer identity
+\begin{equation}\label{eq:integer}
+                  C\begin{bmatrix}E\\H_l\end{bmatrix}=d_0 J_l
+\end{equation}
+with an integer matrix $C$ and a positive integer $d_0$. Indeed the kernel of the stack over $\Q$ is contained in the kernel of $J_l$, so rational row operations and clearing denominators suffice.
+
+\para{Step 2. Local words and relation errors}
+Independently at each scalar reading $x$, for $j=0,\ldots,l-1$ use the lattice covering bound to choose $w_j(x)\in\cL$ with
+\begin{equation}\label{eq:lattice}
+ \big|\sigma_1 w_j(x)-Q S Q^{d_Kj}x\big|\le C_0 Q^{1-d_K},
+        \qquad |\sigma w_j(x)|\le C_0 Q\quad(\sigma\ne\sigma_1).
+\end{equation}
+Indeed in the scaled lattice we approximate the point with first coordinate $Q^{d_K}S Q^{d_K j}x$ and all other coordinates zero. A fixed enumeration settles ties measurably. Stack the power-basis coefficients in $w$. Send the local entries of $Ew$ modulo $M=\lceil C_1 Q\rceil$ and of $w$ modulo a fixed positive integer $p$, in fixed-width binary.
+
+The decoder knows $H_l w$ modulo $p$. Since $Hx=0$, \eqref{eq:lattice} gives $\mi{\sigma_1(Hw_j)}=O(Q^{1-d_K})$, while $\mi{\sigma(Hw_j)}=O(Q)$ for every other embedding. These orders hold for differences of two possible values as well. The absolute field norm of each entry of the difference is therefore bounded independently of $Q,S$. A nonzero entry in $p\cL$ would have absolute norm at least $p^{d_K}$. Thus taking $p$ sufficiently large identifies each entry uniquely. There are only finitely many lattice points in the specified box at each $Q$. This determines $H_lw$ exactly and hence $d_0J_lw$ modulo $M$ by \eqref{eq:integer}.
+
+\para{Step 3. Decoding successively}
+At layer $j$,
+\[
+ \sigma_1(d_0Jw_j)=d_0 z Q S Q^{d_K j}v+O(Q^{1-d_K}).
+\]
+The previous estimate predicts this vector to $O(Q)$, initially by the accuracy $1/S$. The other embeddings are $O(Q)$ and we predict them by zero. The fixed inverse embedding matrix then gives every integer power-basis coefficient to within $O(Q)$. For sufficiently large $C_1$ the residues determine these coefficients exactly. Dividing $\sigma_1(d_0Jw_j)$ by $d_0 z Q S Q^{d_K j}$ gives error at most $C_2/(S Q^{d_K(j+1)})$, as required for the next layer. Here $C_2$ depends only on \eqref{eq:lattice} and the fixed maps, so the same $C_1$ works throughout.
+
+\para{Step 4. Precision and length}
+The refinement has expected length $s_i\log Q+O(1)$ at sensor $i$. Only the decoder uses the previous estimate. Each sensor can form its entire word from its own reading since $S,Q$ and the field widths are fixed in advance for the given $b$. The initial signed prefix words followed by the prescribed fixed widths form a prefix code. A sensor with no fields sends one fixed bit. For a rational budget take $l d_K\log Q=b+O(1)$ with enough fixed guard bits to achieve the required Euclidean error.
+
+For general $a\in\cP$ use that $\cP$ is an upward closed rational polyhedron in the nonnegative orthant. It has finitely many rational vertices and every $a$ dominates a convex combination of them. Fix an exact code for each vertex. For a fraction $\theta$ of the combination, refine from $S$ to $S2^{\theta b}$ using that code, choosing $l d_K\log Q=\theta b+O(1)$ with the fixed guard. At the last refinement we include a further fixed guard for the Euclidean norm. There are only finitely many changes of code, so the lengths are at most $a_i b+O(1)$. This proves the remaining assertion of Theorem~\ref{th:main} as well.
+\end{proof}

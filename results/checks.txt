@@ -1,0 +1,7 @@
+40 rational systems, 112 cut vertices, 112 constructed, 336 paths.
+Full exact LP vs interval: 272 budgets, 120 price vectors, 392 primal and dual equalities.
+Test results: {'attainable': 236, 'excluded': 36, 'undecided': 0}.
+Singleton example: path and interval tests agree, 81 exact binary paths.
+All 36 permutations of the six rate and price examples agreed.
+Raw and graph ranks agreed for 40 generated and six supplied models.
+10 invalid models and six altered word lengths rejected.

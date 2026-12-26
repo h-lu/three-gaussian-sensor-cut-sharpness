@@ -1,0 +1,16 @@
+Singleton cuts 2, pair and full cuts 3. Decomposition ranks 5 and 6.
+54 points, 11619 paths, 9618 nonzero comparisons to first paths.
+Base 13, 1 digits, 63 differences, 3 with zero relation.
+Base 13, 2 digits, 3969 differences, 9 with zero relation.
+Base 13, 3 digits, 250047 differences, 27 with zero relation.
+Local translate counts [75, 245, 250] for every index 0 through 844.
+Base 13, two places: 1428050 index and carry cases, 1034375 distinct word triples.
+Seven spectral matrices, exact classifications at 123 edge budgets.
+Six quantitative sum checks after local changes of basis, including rank three.
+diagonal223.json rate test excluded cuts sharp at prices False LP lower and program upper 5 5
+diagonal234.json rate test attainable cuts sharp at prices True LP lower and program upper 9/2 9/2
+digits.json rate test undecided cuts sharp at prices False LP lower and program upper 21/13 2
+edge.json rate test excluded cuts sharp at prices True LP lower and program upper 2 2
+free.json rate test excluded cuts sharp at prices False LP lower and program upper 3 3
+Shared coordinate: 16 simultaneous subset rank checks, both deficits.
+shared.json rate test attainable cuts sharp at prices True LP lower and program upper 6 6

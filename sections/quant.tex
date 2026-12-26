@@ -1,0 +1,100 @@
+\section{The cost of a rational change of coefficient}\label{sec:quant}
+
+We adapt Sun's addition and reflection estimates \cite[Appendix~A.2, Lemma~1, (23), and Appendix~A.4]{Sun} to Gaussian readings at finite precision. Logarithmic dependence on integer coefficients already occurs in the bound of Wu, Shamai and Verd\'u \cite[Theorem~14]{WSV}, also stated in \cite[p.~2]{MW}. For independent integer-valued $Z_1,Z_2$ of finite entropy and positive integers $p,q$, their bound gives
+\[
+\begin{aligned}
+ &H(pZ_1-qZ_2)-H(Z_1+Z_2)\\
+ &\quad\le(7\lfloor\log p\rfloor+7\lfloor\log q\rfloor+2)
+          \big(2H(Z_1+Z_2)-H(Z_1)-H(Z_2)\big).
+\end{aligned}
+\]
+In \eqref{eq:quant} we account for the rank of a matrix remainder and bound the cost of reflection by $\tau+O(1)$. For the positive coefficients we take the smaller of a bound in the total slack $\Sigma$ and a logarithmic bound in $\tau$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:quant}]
+We first bound the uncertainty left by two words. We then use the rank of a remainder matrix to reduce the entropy comparison to integer coefficients, which we handle by successive addition and by binary expansion.
+
+\para{Step 1. A pair of readings}
+Write $O_1=X,O_2=Y,O_3=X+Y$ and $B_0=mb$. For any pair $O_i,O_j$ represent its law as a Gaussian pair of means plus two independent $N(0,\epsilon I_m)$ residuals independent of the means. The same $\epsilon>0$ works for all pairs by nonsingularity. Generate the third reading from this pair, and generate the words by \eqref{eq:policy}. Condition on the two means and the two words $M_i,M_j$. Given these data the two readings are independent. Each conditional law depends only on its own mean and word. In particular the marginal law of that mean and word is the same for either choice of partner.
+
+Write $H_b$ for entropy after rounding by $[\cdot]_b$ with this conditioning. Primes in this proof denote independent copies \emph{given the two means and words}. All entropy comparisons allow additive $O(1)$ terms uniform over policies and precisions. For every fixed invertible real linear map $G$,
+\[
+                         H_b(GZ)=H_b(Z)+O(1).
+\]
+Indeed $\rnd Z$ determines $\rnd{GZ}$ up to a bounded number of choices, since $G$ maps the unit cube to a bounded set. Applying the same argument to $G^{-1}$ gives the reverse bound. For conditionally independent $A_0,B_1,C_0$ we use
+\begin{align}
+ H_b(A_0-C_0)+H_b(B_1)&\le H_b(A_0-B_1)+H_b(B_1-C_0),\label{eq:triangle}\\
+ H_b(A_0+B_1+C_0)+H_b(B_1)&\le H_b(A_0+B_1)+H_b(B_1+C_0).\label{eq:submod}
+\end{align}
+In \eqref{eq:triangle} the two differences give the total difference and retain the entropy of $B_1$ given $A_0,C_0$. Inequality~\eqref{eq:submod} follows by the same data processing as \eqref{eq:g}. All rounded entropies here are finite by Gaussian marginal second moments.
+
+For each member $i$ of the pair put $h_i=H_b(O_i)$ and $g_i=H_b(O_i-O_i')-h_i$. These values are independent of the partner. For the remaining sensor $k$, $H_b(O_k)$ still conditions on the means and words of $i,j$ alone. Uniformly over policies and precisions,
+\begin{equation}\label{eq:pair}
+\begin{aligned}
+ h_i&\ge B_0-R_i-O(1),&
+ H_b(v)&\le R_k+O(1),\\
+ H_b(O_k)&\ge 2B_0-R_i-R_j-O(1),&
+ g_i&\le\sigma_i+\min(\sigma_j,\sigma_k)+O(1).
+\end{aligned}
+\end{equation}
+The bound on $h_i$ follows from the fixed residual covariance and $H(M_i)\le R_i$. For $H_b(v)$, we may reveal the independent decoder seed at no information cost. Given also $M_k$, we know $\hat v$. The integer error $D_b=\rnd v-\rnd{\hat v}$ has bounded second moment by the mean squared error constraint, hence bounded entropy as in the proof of Lemma~\ref{lem:saturation}. Thus $H_b(v)\le H(M_k)+H(D_b)\le R_k+O(1)$.
+
+To bound $H_b(O_k)$, observe that the conditional differential entropy of the pair after the two words is at least $-R_i-R_j-O(1)$. The change of variables to $(O_k,v)$ is invertible and real linear. Given also $O_k$, one can simulate its word and the decoder. This bounds the remaining differential entropy of $v$ by $-B_0+O(1)$. Passing from differential entropy of $O_k$ to rounded entropy adds at least $B_0$ by the volume of a rounding cell. Finally $v$ is a sum of invertible linear images of the two readings. Using the negative of the other summand as the intermediate vector in \eqref{eq:triangle} gives
+\[
+                     h_i+g_i+h_j\le 2R_k+O(1).
+\]
+This bounds $g_i$ by $\sigma_i+\sigma_j+O(1)$. Changing partners proves \eqref{eq:pair}.
+
+\para{Step 2. The rank of the remainder}
+Choose the following signed pair $(U,Y_0)$ of readings $i,j$, so $U+Y_0$ is the remaining reading. In each row $v$ is an invertible linear image of $U+\Theta Y_0$.
+\[
+\begin{array}{c|ccc}
+     &U&Y_0&\Theta\\ \hline
+ t<0   &X&Y&\Gamma\\
+ t>1   &X+Y&-Y&I-\Gamma\\
+ 0<t<1 &X+Y&-X&I-\Gamma^{-1}
+\end{array}
+\]
+Let $V=\Theta Y_0$ and $E(a,c)=H_b(aU+cV)$. Then
+\[
+      pO_k=pU-qV+(pI+q\Theta)Y_0,\qquad
+      pI+q\Theta=
+      \begin{cases}
+         q(\Gamma-tI) & t<0,\\
+        -q(\Gamma-tI) & t>1,\\
+         (p+q)\Gamma^{-1}(\Gamma-tI) & 0<t<1 .
+      \end{cases}
+\]
+In all three cases the matrix has kernel $\ker(\Gamma-tI)$ and rank $m-d_t$. The vector $(pI+q\Theta)Y_0$ has rounded entropy at most $(m-d_t)b+O(1)$ even without conditioning, by its Gaussian law. Thus \eqref{eq:pair} gives
+\begin{equation}\label{eq:remainder}
+       (m+d_t)b-\sum_i R_i\le E(p,-q)-E(1,1).
+\end{equation}
+The cost of changing the sign satisfies
+\begin{equation}\label{eq:sign}
+               E(p,-q)-E(p,q)\le\min(g_i,g_j)\le\tau .
+\end{equation}
+Indeed adding the independent $qV'$ cannot decrease the entropy of $pU-qV$. Applying \eqref{eq:submod} with middle summand $qV'$ gives $E(p,-q)\le E(p,q)+g_j$. Interchanging $pU,qV$ and reversing the sign of the difference gives the bound with $g_i$. Now use \eqref{eq:pair}.
+
+\para{Step 3. Positive coefficients}
+For positive integers $a,c$ we have
+\begin{equation}\label{eq:increment}
+          E(a+1,c)-E(a,c)\le g_j+E(1,c)-h_j .
+\end{equation}
+Indeed the vectors $aU+cV-cV'$ and $U+cV'$ give the new sum and retain $h_j$ given $U,V$. The first entropy is at most $E(a,c)+g_j$ by \eqref{eq:submod}. This proof of \eqref{eq:increment} only uses conditional independence of $U,V$, with $h_j=H_b(V)$ and $g_j=H_b(V-V')-h_j$. For the chosen readings, \eqref{eq:pair} gives
+\[
+                  E(1,1)+g_j-h_j\le\Sigma,\qquad
+                  E(1,1)+g_i-h_i\le\Sigma .
+\]
+Hence $E(p,1)-E(1,1)\le(p-1)\Sigma$. Interchanging the roles, each increment of the second coefficient now costs at most $E(p,1)+g_i-h_i\le p\Sigma$. This proves the bound $(pq-1)\Sigma$ for $E(p,q)-E(1,1)$.
+
+For the second estimate put $P(n)=H_b(nV-V')-h_j$. Apply \eqref{eq:increment} to the conditionally independent pair $V,-V'$ with $a=n,c=1$. Since $P(1)=g_j$, we obtain $P(n+1)\le P(n)+2g_j$, hence $P(n)\le(2n-1)g_j$. By \eqref{eq:triangle} with intermediate vector $2V''$, $P(2n)\le P(n)+P(2)$. Starting from $P(2)\le3g_j$ or $P(3)\le5g_j$, each further binary digit costs at most $5g_j$ by doubling and possibly adding one. Thus $P(n)\le c_n g_j$ for $n\ge2$.
+
+Using $-pV'$ as intermediate vector for the difference $pU-(-qV)$ in \eqref{eq:triangle} gives
+\[
+          E(p,q)-E(1,1)\le H_b(qV-pV')-h_j .
+\]
+For $p,q>1$ the right side is at most $P(q)+P(p)$ by \eqref{eq:triangle} with intermediate vector $V''$. For $p=1<q$ it equals $P(q)$, and for $q=1<p$ it equals $P(p)$. For $p=q=1$ the left side $E(p,q)-E(1,1)$ vanishes, although the right side $P(1)=g_j$ need not vanish. Thus $c_1=0$ works for the positive coefficient increment. Interchanging the two readings gives the same bound with $g_i$, so
+\[
+             E(p,q)-E(1,1)\le(c_p+c_q)\tau .
+\]
+Combining the better of the two bounds for this increment with \eqref{eq:sign} and \eqref{eq:remainder} proves \eqref{eq:quant}.
+\end{proof}

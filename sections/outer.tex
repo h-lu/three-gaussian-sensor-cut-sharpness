@@ -1,0 +1,75 @@
+\subsection{Two lower bounds beyond the cuts}\label{sec:outer}
+When the cuts fail, a stronger lower bound can still determine the region. One source of extra cost is the need to describe variations on disjoint blocks of sensors separately, even when they change the target in the same direction. Write $\cT_S=F\cX_S$. For a partition $\mathcal B$ of $S$ consider the loss of dimension
+\[
+       \sum_{B'\in\mathcal B} r(B')-\dim\sum_{B'\in\mathcal B}\cT_{B'} .
+\]
+Let $\nu(S)$ be its maximum over the partitions of $S$, with $\nu(\varnothing)=0$.
+
+There is another obstruction when two supported changes give equal readings at one sensor and opposite target changes. For $\{i,j,k\}=\all$ put
+\begin{equation}\label{eq:crossrank}
+ E_k=\{t\in\R^s:\ \exists u,w\in\cX,\ u_j=w_i=0,\ u_k=w_k,\
+                        Fu=t,\ Fw=-t\}.
+\end{equation}
+Set $\rho=\max_k\dim E_k$. Interchanging $i,j$ negates the subspace, leaving it unchanged. All these dimensions are obtainable by linear elimination.
+
+\begin{proposition}
+For every policy at precision $b$,\label{prop:outer}
+\begin{align}
+   \sum_{i\in S} R_i&\ge \big(r(S)+\nu(S)\big)b-O(1)
+                         &&(S\subseteq\all),\label{eq:partition}\\
+   \sum_{i=1}^3 R_i&\ge \big(s+\min\{2,\rho\}\big)b-O(1).\label{eq:cross}
+\end{align}
+For almost sure error $\|\hat v-v\|\le2^{-b}$ one may use $\rho$ in place of $\min\{2,\rho\}$ in \eqref{eq:cross}.
+\end{proposition}
+\begin{proof}
+Write $\Omega$ for all private seeds. To prove \eqref{eq:partition} fix a partition $\mathcal B$ of $S$. Condition on the readings outside $S$ and on $\Omega$, denoting these data by $Z$. Subtract the conditional mean from $x$. The residual is a nonsingular Gaussian on $\cX_S$, independent of $Z$. Write it in coordinates $(T,(U_{B'})_{B'\in\mathcal B})$ for a complement and the direct sum of the spaces $\cX_{B'}$. The words on $B'$ are functions of $Z,T,U_{B'}$. Conditional on $Z,T$ and all the other $U$'s, only those words can describe the remaining $r(B')$ target directions. By the Gaussian estimate of Proposition~\ref{prop:info} and the chain rule,
+\[
+ H(M_S\mid Z,T)\ge\sum_{B'\in\mathcal B}
+ H(M_{B'}\mid Z,T,(U_C)_{C\ne B'})\ge b\sum_{B'\in\mathcal B}r(B')-O(1).
+\]
+Project the residual target modulo $\sum_{B'\in\mathcal B}\cT_{B'}$. This gives a linear function of $T$, so the same Gaussian estimate yields
+\[
+             I(T;M_S\mid Z)\ge
+             \Big(r(S)-\dim\sum_{B'\in\mathcal B}\cT_{B'}\Big)b-O(1).
+\]
+Adding the bounds proves \eqref{eq:partition}.
+
+For \eqref{eq:cross} we use a crossing of inputs, as in the finite-field argument of \cite[Theorem~4]{Sun}. Choose a subspace of $E_k$ of dimension $l=\min(2,\rho)$ for a maximizing $k$. In the almost sure case take $l=\rho$. The case $l=0$ follows from \eqref{eq:information}. Use orthonormal coordinates $t\in\R^l$, identify $t$ with its image in the subspace, and choose linear lifts $u(t),w(t)$ in \eqref{eq:crossrank}. Then $g=u+w$ takes values in $\ker F$ and is injective. Indeed $u=-w$ would give $u_i=w_j=0$ and $u_k=w_k=0$, hence $t=0$.
+
+Fix the seeds and let $e(x)=\|\hat v(x)-Fx\|$. If $M(x)=M(x+g(t))$, then
+\[
+                     M(x+u(t))=M(x+w(t)).
+\]
+At $i,j$ this follows from the original equalities and at $k$ the readings agree. The two targets differ by $2t$, so one of the two errors is at least $\|t\|$.
+
+Choose linear coordinates $(v,Z_0,T_0)$ on $\cX$ in which $g(t)$ adds $t$ to $T_0$ alone, with $v=Fx$. Define
+\[
+      V(x)=\int_{\|t\|\le\sqrt l}
+                  {\bf1}_{\{M(x)=M(x+g(t))\}}\,dt .
+\]
+At fixed $v,Z_0,\lfloor T_0\rfloor$ and words, any other possible $T_0$ differs by a $t$ counted in $V(x)$. Thus $V(x)$ bounds the volume of this conditional cell at each of its points. For the Gaussian density $f$ on $\cX$ there is a fixed $C$ with
+\[
+ f(x)2^{-C(1+\|x\|)}\le \min\{f(x+u(t)), f(x+w(t))\}
+                       \qquad(\|t\|\le\sqrt l)
+\]
+by boundedness of the shifts. Integrating the crossing implication and changing variables separately by each translation yields, after averaging over the seeds,
+\[
+ \E\!\left[2^{-C(1+\|x\|)} V(x)\right]
+       \le 2\,\operatorname{vol}(\mathbb B_l)\,\E e(x)^l
+       \le 2\,\operatorname{vol}(\mathbb B_l)\,2^{-lb}.
+\]
+Indeed after translation the possible $t$ lie in a ball of radius $e$ at that input, and $\mathbb B_l$ is the unit ball. The last estimate uses $l\le2$ under the mean square constraint. Jensen's inequality gives $\E\log V(x)\le-lb+O(1)$.
+
+Write $h_{\rm diff}$ for differential entropy. Since $H(\lfloor T_0\rfloor)$ is finite, the conditional support bound gives
+\[
+ h_{\rm diff}(T_0\mid v,Z_0,M,\Omega)
+       \le H(\lfloor T_0\rfloor)+\E\log V(x)\le-lb+O(1).
+\]
+The error bound gives $h_{\rm diff}(v\mid M,\Omega)\le-sb+O(1)$, and $Z_0$ has bounded differential entropy. The chain rule in these coordinates gives $I(x;M\mid\Omega)\ge(s+l)b-O(1)$, proving \eqref{eq:cross}.
+\end{proof}
+
+Let $\cC^+$ be the polyhedron given by the leading coefficients of \eqref{eq:partition} and \eqref{eq:cross} for mean squared error. Thus
+\begin{equation}\label{eq:contain}
+                 \cP\subseteq\cR\subseteq\cR_{\rm seq}\subseteq\cC^+\subseteq\cC .
+\end{equation}
+If all vertices of $\cC^+$ belong to $\cP$, then $\cR=\cC^+=\cP$ by convexity of $\cP$ and upward closure. This sufficient condition uses no convexity assumption on $\cR$.

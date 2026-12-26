@@ -1,0 +1,48 @@
+\section{Introduction}
+
+Consider a controller that needs one linear function of three sensor readings. Each sensor sends a binary word without hearing from the other sensors or the controller. What expected lengths suffice to approximate the desired function to root mean squared error $2^{-b}$? Even when the readings are Gaussian, the answer depends on the exact linear relations among them. Such relations arise in the networked control model of Li, Tanaka and Kim \cite[Section~II]{LTK}, which allows singular, correlated sensor noise.
+
+Suppose a decoder is given the readings outside a set $S$ of sensors. If the desired function can still vary in $r(S)$ independent directions, the sensors in $S$ must send at least $r(S)b-O(1)$ bits in total on average. We call the inequalities
+\[
+               \sum_{i\in S} a_i\ge r(S)
+                  \qquad(\varnothing\ne S\subseteq\{1,2,3\})
+\]
+the cut bounds on the leading length coefficients $a_i$. For which budgets satisfying the seven inequalities can the decoder attain the required accuracy from the words alone?
+
+Theorem~\ref{th:main} gives a necessary and sufficient test at every coordinatewise minimal point of the cut region, including points between vertices. The test is a linear program in eight nonnegative weights, with constraints involving minimum ranks of matrix pencils over rational directions. A minimal point that fails the test cannot be attained by randomized prefix policies even along a subsequence of precisions. Deterministic codes attain every budget that passes, with bounded additive overhead for algebraic data.
+
+By Corollary~\ref{cor:prices}, the cuts describe the whole region exactly when every vertex passes. At given nonnegative prices, the cut prediction is sharp exactly when some point on the minimizing face passes. Otherwise the gap grows at least linearly in $b$. Exact real algebraic descriptions of the support, target map and prices suffice for both tests.
+
+For a nonsingular Gaussian pair $(X,Y)$ in $\R^m\times\R^m$, take the readings and target
+\[
+                X,\quad Y,\quad X+Y,
+                    \qquad X+\Gamma Y ,
+\]
+where $\Gamma$ and $\Gamma-I$ are invertible. The cuts require $m$ units from each pair, so the minimum sum they predict is $3m/2$. We prove in Corollary~\ref{cor:spectrum} that the cuts describe the entire region exactly when
+\[
+                \dim\ker(\Gamma-tI)\le m/2\qquad(t\in\Q).
+\]
+The same condition characterizes attainment of the sum $3m/2$. For $m=1$ it says that $\Gamma$ is irrational. Thus $\Gamma=2$ fails the test but $\Gamma=2+\sqrt{2}/n$ passes for every positive integer $n$. For $\Gamma=\diag(2,3,4)$, coding across coordinates attains $9/2$. Changing the diagonal to $(2,2,3)$ preserves all seven cut ranks and raises the optimal sum coefficient to $5$. We determine the entire region in this case by comparing inputs with identical words, adapting Sun's finite-field argument \cite[Theorem~4]{Sun} to real data and mean squared error.
+
+\para{Information bounds and actual words}
+For one decision the directed information in \cite[Theorem~1]{LTK} reduces to mutual information between the readings in $S$ and the action given the outside readings. For two encoders, conditioning on the other word can strengthen the bound \cite[Remark~1]{LTK}. On each cut we consider the information between its readings and the estimate given the outside readings or the actual outside words. Both quantities are at least $r(S)b-O(1)$. One sequence of policies with finite expected lengths attains $r(S)b+O(1)$ for both on all seven cuts. For either conditioning and prices $p_i\ge0$, optimizing over weights $\alpha_S\ge0$ with $\sum_{S\ni i}\alpha_S\le p_i$ gives the cut prediction to first order by \eqref{eq:dualinfo}. At unit prices both diagonals give coefficient $3$ in the nested bound \cite[eq.~(9)]{LTK} and $9/2$ after optimization over all cuts. Only the first attains $9/2$ in expected word lengths.
+
+When the joint readings determine the state linearly at each time, Li, Tanaka and Kim \cite[eq.~(9), Theorem~2]{LTK} give a sufficient linear class for their nested, observation-conditioned objective. Of $k$ sensors, the first $k-1$ use real linear maps of their respective observation histories. The last uses a linear function of its current reading plus independent Gaussian noise. The action is the sum of these signals and a linear function of past actions. In the single-encoder problem of Li and Kim \cite[eq.~(7), Definition~1 and Theorem~1]{LK}, a noisy linear signal from the encoder's observation history suffices. The controller also uses its own side information. Neither information optimization charges a binary representation of those real signals.
+
+\para{Relation to distributed computation}
+Krithivasan and Pradhan give lattice inner bounds for computing a linear combination of jointly Gaussian sources, first for two sources \cite[Theorem~3.1]{KP} and then for any number \cite[Section~4.2, Theorem~4.1]{KP}. Their rates are log alphabet sizes divided by the block length for independent samples \cite[Definition~3.1]{KP}. Misra, Goyal and Varshney \cite[Theorem~9]{MGV} study high-resolution functional scalar quantization under smoothness assumptions. We keep the dimension fixed, use one sample and impose no geometric regularity on the encoding cells.
+
+The scalar example has a close finite-field precedent in Sun \cite[Theorems~2--7]{Sun}. The three scalar readings and the target correspond to four lines. Their cross-ratio affects cut attainment, and encoding over a smaller field can improve on linear coding over the given field. For the vanishing-error converse, Sun proves bounds for repeated addition and reflection \cite[Appendix~A.2, Lemma~1, (23)]{Sun} and applies them conditionally in \cite[Appendix~A.4]{Sun}. Proposition~\ref{prop:quant} gives a quantitative bound in the real vector problem in terms of the eigenspace dimension and the three pairwise slacks. Sun also studies the generic symmetric sum rate over growing finite fields \cite[Theorem~1]{SunGeo}. We adapt Sun's description by linear relations among the readings and target, and his covering by translates of local uncertainty sets \cite[eq.~(5), Lemma~1 and Appendix~A.2]{SunGeo}. Here the matrices are fixed and real, the dimensions and prices may differ across sensors, and the converse must allow errors on rare events.
+
+\para{Idea of the proof}
+At a minimal point, cuts with equality cover the sensors. Varying the inputs on such a cut to fill the available target directions uses its entire entropy budget. We add small independent perturbations to a random Gaussian center. For perturbations that leave the target fixed, the words on the cut then have only $o(b)$ bits of entropy given the other words, the center and the private seeds.
+
+If only singleton cuts are tight among nonempty cuts, we recover linear reports directly. When a larger cut is tight, we compare several translated inputs at once. The resulting local uncertainties have entropy that does not increase to first order on adding independent copies. We combine these uncertainties even when only some sensors can read a shared coordinate separately. A dimension formula for sums and intersections yields seven weights indexed by nonempty sensor subsets and an eighth for two directions and their sum. This pattern also occurs in the classical decomposition of three subspaces \cite[Theorem~1.1]{EW}.
+
+Beyond minimal points the program can miss attainable budgets. The interior point in \eqref{eq:thirteen} fails the test, yet a prefix code attains it with uniform accuracy. The general region when cuts fail remains undetermined here.
+
+\para{Organization}
+Section~\ref{sec:model} gives the criterion, relates it to control and proves two further lower bounds. Section~\ref{sec:codes} constructs codes for arbitrary real data. Sections~\ref{sec:entropy} and~\ref{sec:weights} derive the rank inequalities from conditional entropy. For the minimal-point converse, Section~\ref{sec:vertex} treats the tight cuts and completes the singleton case in Section~\ref{sec:singletons}. Section~\ref{sec:local} handles the remaining minimal points. Section~\ref{sec:prices} gives a separate argument for zero prices and for zero or full budgets. Section~\ref{sec:algebraic} treats exact linear coding over the rationals and its implementation on one real input. The appendices prove two auxiliary entropy statements, reduce the program to an interval test and quantify the cost of a rational eigenvalue.
+
+\para{Conventions and notation}
+All logarithms and entropies are in bits. Put $\all=\{1,2,3\}$, $\bar S=\all\setminus S$ and $a(S)=\sum_{i\in S}a_i$ for any vector $a$ indexed by the sensors. A subscript $S$ selects the blocks indexed by $S$. The symbols $\dim$ and $\rank$ refer to real spaces unless a field is specified. We use $\mi{\cdot}$ for the maximum norm and $\|\cdot\|$ for the Euclidean norm. Where an arXiv version is listed, citation locators refer to that version.\par

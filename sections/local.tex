@@ -1,0 +1,242 @@
+\section{Local uncertainties and shared coordinates}\label{sec:local}
+
+We now assume \eqref{eq:coordinate}, which covers all remaining minimal points. A coordinate of $\cX/\cX_0$ may be available as a separate reading at some sensors while entering others as a shift in $V_i$. We first work on $\cX_0$ and then lift one quotient coordinate at a time. The lifts have to preserve \eqref{eq:cert2} for every subset simultaneously.
+
+\subsection{Coordinates on the support}
+Since $F\cX_0=\R^s$ by Lemma~\ref{lem:saturation}, we can parametrize the support by a linear isomorphism
+\begin{equation}\label{eq:lift}
+      x=R(v,u)+\sum_{j=1}^{d} w^j t_j,\qquad
+      (v,u,t)\in\R^s\times\R^q\times\R^d,\qquad Fx=v .
+\end{equation}
+Here $R$ maps onto $\cX_0$, $R(0,u)=\Phi u$ parametrizes $\ker A\cap V$, and the $w^j$ lift the common basis in \eqref{eq:coordinate}. We write $\Phi_i=\pr_i\Phi$ and $w_i^j=\pr_iw^j$. We take $Fw^j=0$ by subtracting a vector of $\cX_0$ from each lift. Write
+\[
+        n_i=\dim V_i,\qquad J_i=\{j:w_i^j\notin V_i\},\qquad
+        H_j=\{i:j\notin J_i\}.
+\]
+Since $Q_i$ in \eqref{eq:visible} is onto and its kernel is a coordinate subspace, the separate quotient readings at $i$ are precisely $(t_j)_{j\in J_i}$ in suitable coordinates. Hence $m_i=n_i+|J_i|$. At a sensor in $H_j$ the shift $w_i^j t_j$ is in $V_i$.
+
+Fix a positive integer $m$ bounding the number of list enlargements in Lemma~\ref{lem:lists}. In \eqref{eq:lift} use Lemma~\ref{lem:grid} for all maps and stacks of Lemma~\ref{lem:saturation} on $\cX_0$ and each $\cX_0+\R w^j$, with $C=0$ or the extra coordinate when present. For each $i$ fix a basis map $B_i^0:\R^{n_i}\to V_i$. Include on the same grid sums of at most $2^{m+1}$ blocks $B_i^0 y$ and at most two further terms chosen from
+\[
+       \{\pr_i R(v,u),\,\Phi_i u\}
+       \ \cup\ \{\Phi_i u+w_i^j t_j:1\le j\le d,\ i\in H_j\}.
+\]
+Each block and each further term has its own sign and its own scalar inputs. Maps may repeat. These finitely many sums have rank at most $n_i$. Only after obtaining the estimates at fixed $m$ will we let $m$ grow slowly with $b$.
+
+Let $x^0=R(v,u)$ with independent uniform grid coordinates. We also take a $q$-vector $U$ labeled by $M(\Phi U)$ and, for each $j$, a fresh pair $(\widetilde U,T)$ of dimensions $q,1$ labeled by $M(\Phi\widetilde U+w^jT)$. All grid coordinates are independent, uniform and independent of $\Lambda$.
+
+We need the entropy of the unobserved variation in these two types of perturbations. Put
+\begin{equation}\label{eq:gamma}
+                      \gamma=s+q-a(\all).
+\end{equation}
+Then, with the indicated labels,
+\begin{equation}\label{eq:tags}
+                         h(U)=\gamma,\qquad h(T)=1\quad\text{for each }j=1,\ldots,d .
+\end{equation}
+To see the effect of the labels, let $z=\Phi U$ or $z=\Phi\widetilde U+w^jT$ and put $x=R(v,0)+z$. Thus the full input perturbation is $R(v,U)$ or $R(v,\widetilde U)+w^jT$. Let $C_0$ be constant in either case, or $T$ in the second case. By Lemma~\ref{lem:saturation},
+\[
+ H(M(x)\mid\Lambda,C_0)=a(\all)b+o(b).
+\]
+Since $v$ is independent of $\Lambda,C_0$, we have $H(v\mid\Lambda,C_0)=sb+o(b)$ and $H(v\mid\Lambda,C_0,M(x))=O(1)$ by the integer error bound in that proof and the grid spacing. Thus
+\[
+ H(M(x)\mid\Lambda,C_0,v)=(a(\all)-s)b+o(b).
+\]
+At each fixed $v,C_0$ the kernel perturbation $z$ remains independent of $\Lambda$. Lemma~\ref{lem:shift} for the shift $R(v,0)$ changes this entropy by $O(\Delta_b)$, giving
+\[
+ H(M(z)\mid\Lambda,C_0)=(a(\all)-s)b+o(b).
+\]
+Since $M(\Phi U)$ is determined by $U,\Lambda$, the first label leaves $[q-a(\all)+s]b+o(b)$ bits of entropy in $U$. In the second case the two choices of $C_0$ give $I(T;M(z)\mid\Lambda)=o(b)$. The rounded grid coordinates determine their exact values, proving \eqref{eq:tags}.
+
+\subsection{Lists of translated words}
+For $z=\Phi U$ and small fixed $w\in V_i$, Lemma~\ref{lem:shift} gives $H(M_i(z_i+w)\mid\Lambda,M(z))=O(\Delta_b)$. To compare independent local inputs $Z_i$, we need a bound using only a local label and $\Lambda$. We use a list of translates of the local word.
+
+\begin{lemma}\label{lem:lists}
+There are independent $Z_i$, also independent of $\Lambda$ and the grid variables already chosen, and deterministic finite lists $\cD_i\subset V_i$ of small shifts containing zero, with labels
+\[
+            L_i(Z_i)=\big(M_i(Z_i+w): w\in\cD_i\big).
+\]
+The unlabeled $Z_i$ have finite support in $V_i$ and satisfy $H(\rnd{Z_i})=n_i b+o(b)$. We have $|\cD_i|\Delta_b=o(b)$ and, uniformly for every law of $Y$ supported on $\supp Z_i$ independent of $\Lambda$,
+\begin{equation}\label{eq:list}
+       H(L_i(Y+w)\mid\Lambda,L_i(Y))=o(b)
+                  \qquad(w\in V_i,\ \mi w\le\eta_b).
+\end{equation}
+Here $\eta_b\downarrow0$ can be taken large enough to bound the norms of all $Z_i$, $x_i^0$, $x_i^0-Z_i$, $\Phi_iU$ and $\Phi_i\widetilde U+w_i^j T$ used below. The exact supports of $x_i^0-Z_i$ and of sums of $Z_i$ with any of these vectors in $V_i$ have size at most $2^{n_i b+o(b)}$.
+\end{lemma}
+\begin{proof}
+For fixed $\epsilon>0$ take $m>2(1+\max_i n_i)/\epsilon$ before choosing the grid. At sensor $i$ start with $Z_i=B_i^0 y$ for $y$ uniform on the product grid and with the list $\{0\}$. Test \eqref{eq:list} with upper bound $\epsilon b$ for all the indicated laws and all shifts of norm at most $1/(m b^2)$. If it fails at $Y,w$, take $Y$ with that law independent of the current input $Z_i$ and all other variables. Replace the input by $Z_i+Y$ and the list by $\cD_i\cup(\cD_i+w)$.
+
+In the first $m$ rounds the inputs are sums of at most $2^m$ original grid points and the offsets have norm at most $b^{-2}$. The chosen maps cover even the sums of two such inputs. Thus the exact supports have the stated size bounds and the input norms are $O_m(b^{-3})$. Translating the center by a fixed vector of norm $o(1)$ changes the average of each conditional list entropy in this argument by $o(b)$. Indeed, at fixed center and seeds the entropy is bounded by the log size of the input support, which is $O(b)$ even for a list. The translated and untranslated center laws differ by $o(1)$ in total variation. This follows from continuity of Gaussian translations in total variation and the vanishing truncation error. Any local shift used for this comparison lifts to $\cX$ with bounded operator norm since $\pr_i\cX=W_i$.
+
+For the enlarged list, the part $L_i(Z_i+Y)$ has entropy given $\Lambda$ at least $H(L_i(Z_i)\mid\Lambda)-o(b)$, by giving $Y$ and translating the center. The part $L_i(Z_i+Y+w)$ given the first part and $\Lambda$ has entropy at least $\epsilon b-o(b)$, by giving $Z_i$ and translating the center using the failed test. Thus each failure increases the entropy by at least $\epsilon b-o(b)$. It cannot exceed $n_i b+o(b)$ by the support bound. The procedure stops before $m$ enlargements. The unlabeled rounded entropy retains the full leading term by conditioning on all the added independent summands.
+
+For fixed $\epsilon,m$ take $b$ large enough that the required norms are at most $1/(m b^2)$ and the support and entropy estimates hold to within $\epsilon b$. Since $\Delta_b=o(b)$ we can also impose $2^m\Delta_b\le\epsilon b$. Taking $\epsilon\downarrow0$ sufficiently slowly gives all assertions with $\eta_b=1/(m b^2)$. The selections at each precision are made before drawing $\Lambda$.
+\end{proof}
+
+A single unshifted word can fail \eqref{eq:list}. For instance, let two sensors each observe $(X,Y)$ and the third observe $T_3$, with independent standard Gaussian scalars and target $(X,Y,T_3)$. The first two sensors each compute the parity of $\lfloor 2^{\lfloor b/2\rfloor}X\rfloor$. On even parity they report $X,Y$ respectively and on odd parity they exchange roles. Each sends this bit and its assigned coordinate, and the third sends $T_3$. Self-delimiting signed integer parts and $b+2$ fractional bits give the required error and budget $(1,1,1)$, minimal by the full cut.
+
+Here $V_1=\R^2$. For any local $Z_1$ as in Lemma~\ref{lem:lists}, $\eta_b$ must eventually exceed $2^{-\lfloor b/2\rfloor}$, since a box of that radius meets only $O(2^b)$ rounding cells. The shift $w=(2^{-\lfloor b/2\rfloor},0)$ swaps the chosen coordinate. Given $\Lambda$, $M_1(Z_1)$ has entropy at most $b+O(1)$ by bounded support. Together with $M_1(Z_1+w)$ it determines $\rnd{Z_1}$ up to bounded ambiguity by subtracting the known center and shift. Hence $H(M_1(Z_1+w)\mid\Lambda,M_1(Z_1))\ge b-o(b)$.
+
+\subsection{Adding independent uncertainties}
+From now on use the labels of Lemma~\ref{lem:lists} on $Z_i$, and put $Z=(Z_i)_i$. Take limits of their normalized entropies along a common subsequence and write $\gamma_i=h(Z_i)$. We compare $Z_i$ with the local components of $\Phi U$ and, for each $j$, of $\Phi\widetilde U+w^j T$. Their labels are the full tuples $M(\Phi U)$ and $M(\Phi\widetilde U+w^j T)$, respectively.
+
+\begin{lemma}\label{lem:absorb}
+The $Z_i$ are stable and
+\begin{equation}\label{eq:absorb}
+ \begin{aligned}
+         \Phi_i U &\preceq Z_i &&(i\in\all),\\
+         \Phi_i\widetilde U+w_i^j T &\preceq Z_i
+                           &&(1\le j\le d,\ i\in H_j).
+ \end{aligned}
+\end{equation}
+For every $S\subseteq\all$ we have
+\begin{equation}\label{eq:noise}
+               h(Z_S-x_S^0)\ge\sum_{i\in S}(\gamma_i+a_i),
+\end{equation}
+with $x^0$ unlabeled. In particular $\delta_i=n_i-\gamma_i-a_i\ge0$.
+\end{lemma}
+\begin{proof}
+We use the following elementary inequality. If $A_0,B_0$ are independent given $\Lambda$ and $L_A,L_B$ are functions of the respective inputs and $\Lambda$, then for a discrete variable $W_0$,
+\begin{equation}\label{eq:tensor}
+ H(W_0\mid\Lambda,L_A,L_B)
+ \le H(W_0\mid\Lambda,L_A,B_0)+H(W_0\mid\Lambda,A_0,L_B).
+\end{equation}
+Indeed $A_0,B_0$ are conditionally independent given $\Lambda,L_A,L_B$. The mutual information of $W_0$ with one of them can only increase if the other is also given, which yields \eqref{eq:tensor}.
+
+For each $i\in\all$ take $Y=Z_i'$ or $Y=\Phi_i U$, both in $V_i$. For each $j$ and $i\in H_j$ we also take $Y=\Phi_i\widetilde U+w_i^j T$. Write $L_Y$ for the corresponding label. Apply \eqref{eq:tensor} to $L_i(Z_i+Y)$ using $Z_i$ and the input underlying $Y$. Given the latter input, $Y$ is a fixed shift in \eqref{eq:list}. Given $Z_i$, use \eqref{eq:list} for $Z_i'$ and otherwise Lemma~\ref{lem:shift} with each shift $Z_i+w$ for $w\in\cD_i$. These shifts are fixed under this conditioning and the underlying inputs are independent of $\Lambda$. The total cost in the latter case is $O(|\cD_i|\Delta_b)=o(b)$. Thus
+\[
+          H(L_i(Z_i+Y)\mid\Lambda,L_i(Z_i),L_Y)=o(b).
+\]
+By conditioning on $Y$ and translating the center as in Lemma~\ref{lem:lists},
+\[
+          H(L_i(Z_i+Y)\mid\Lambda)
+                   \ge H(L_i(Z_i)\mid\Lambda)-o(b).
+\]
+Since $\Lambda$ and the exact sum determine $L_i(Z_i+Y)$, combining these bounds with the support estimate in Lemma~\ref{lem:lists} gives
+\[
+ \begin{aligned}
+ H(\rnd{Z_i+Y}\mid\Lambda,L_i(Z_i),L_Y)
+     &\le H(Z_i+Y\mid\Lambda,L_i(Z_i+Y))+o(b)\\
+     &\le n_i b-H(L_i(Z_i)\mid\Lambda)+o(b)\\
+     &\le H(\rnd{Z_i}\mid\Lambda,L_i(Z_i))+o(b).
+ \end{aligned}
+\]
+The last inequality uses the full unlabeled rounded entropy of $Z_i$. This proves stability and \eqref{eq:absorb}.
+
+For \eqref{eq:noise} put $\zeta_i=x_i^0-Z_i$. At each fixed $\zeta_i$ the conditional law of $Z_i$ is supported on $\supp Z_i$ and remains independent of $\Lambda$. Apply \eqref{eq:list} with this law and shift $\zeta_i$. Since $0\in\cD_i$, the shifted list contains $M_i(x_i^0)$. Moreover $H(\zeta_i\mid\rnd{\zeta_i})=o(b)$ by the exact support bound of Lemma~\ref{lem:lists} and $H(\rnd{\zeta_i}\mid x_i^0)\ge n_i b-o(b)$. Thus
+\[
+ \begin{aligned}
+ H(M_i(x_i^0)\mid\Lambda,L_i(Z_i),\rnd{\zeta_i})
+ &\le H(M_i(x_i^0)\mid\Lambda,L_i(Z_i),\zeta_i)
+             +H(\zeta_i\mid\rnd{\zeta_i})\\
+ &=o(b).
+ \end{aligned}
+\]
+Write $L=(L_i(Z_i))_i$. Since $M_S(x_S^0)$ is independent of $L$ given $\Lambda$, the chain rule followed by conditioning on the exact $x^0$ gives
+\begin{align*}
+ H(\rnd{\zeta_S}\mid\Lambda,L)
+   &\ge H(M_S(x_S^0)\mid\Lambda)
+               +H(\rnd{\zeta_S}\mid\Lambda,L,x^0)-o(b)\\
+   &\ge a(S)b+\sum_{i\in S}H(\rnd{Z_i}\mid\Lambda,L_i(Z_i))-o(b)
+\end{align*}
+by Lemma~\ref{lem:saturation}. This is \eqref{eq:noise}, and its singleton case gives $\gamma_i+a_i\le n_i$.
+\end{proof}
+
+We obtain all the necessary lower bounds on $V$ at once. Write $V_J=\bigoplus_{i\in J}V_i$, regarded as a subspace of $W$ with the other coordinates zero, and put $\gamma_{\rm loc}=\sum_i\gamma_i$. For every $J\subseteq\all$,
+\begin{equation}\label{eq:activebound}
+          h(DA Z+\grid(DA V_J))
+                    \ge \gamma_{\rm loc}-\gamma+\delta(J).
+\end{equation}
+Indeed $DAx^0=0$. In $V$ the vector $Z-x^0+\grid(V_J)$ has entropy at least
+\[
+               \sum_{i\in\bar J}(\gamma_i+a_i)+\sum_{i\in J}n_i
+\]
+by \eqref{eq:full} and \eqref{eq:noise}. Applying $DA$ loses at most $s+q$ by \eqref{eq:fiber}, because its kernel in $V$ is $\cX_0$. Now use \eqref{eq:gamma} and $DA\,\grid(V_J)\simeq \grid(DA V_J)$.
+
+\subsection{Lifting one shared coordinate}
+A change of $t_j$ in \eqref{eq:lift} can include a change of $u$ without affecting the target. At the sensors in $H_j$ we must arrange that the resulting changes lie below the already chosen $Z_i$ in the order of Definition~\ref{def:stable}. We construct a single joint change for each $j$.
+
+\begin{lemma}\label{lem:lift}
+For each $j$ there is a stable labeled vector $(\tau_j,\xi_j)\in\R\times\R^q$ such that
+\begin{equation}\label{eq:singlelift}
+     h(\tau_j,\xi_j)=h(\tau_j)=1,\qquad
+     w_i^j\tau_j+\Phi_i\xi_j\preceq Z_i\qquad(i\in H_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $H=H_j$ and $w=w_H^j$. On $V_H$ let $C$ be the quotient by $\im \Phi_H$ and put $d_0=Cw$. If $d_0=0$, take $\tau_j=\grid(\R)$, and choose $\xi_j$ linear in it so that $\Phi_H\xi_j=-w\tau_j$. This includes $H=\varnothing$.
+
+Suppose $d_0\ne0$. Write $\pi$ for the quotient by its line. By \eqref{eq:absorb} and Lemma~\ref{lem:dependent},
+\[
+         \Phi_H\widetilde U+wT\preceq Z_H,\qquad d_0T\preceq CZ_H .
+\]
+Consequently
+\begin{equation}\label{eq:unitgain}
+        h(CZ_H)=h(CZ_H+d_0T)=h(\pi CZ_H)+1 .
+\end{equation}
+In fact $T$ has full scalar entropy by \eqref{eq:tags}, so $d_0T\simeq \grid(\R d_0)$ by \eqref{eq:full} and equality of dimensions. We can now condition the stable product $Z_H$ on the rounded image under $\pi C$. Let $X=Z_H\mid(\pi C)$ in the notation of Lemma~\ref{lem:meet}. We have
+\[
+           h(\pi C X)=0,\qquad h(CX)=h(CZ_H)-h(\pi CZ_H)=1 .
+\]
+Choose a linear form $\lambda$ with $\lambda d_0=1$. Then $h(\lambda C X)=1$ since the full $C$ image is determined by this scalar and the quotient. Apply Lemma~\ref{lem:thin} to $X$ and $\lambda C$. Put $\tau_j=\lambda C X^\circ$. For a linear map $J_0:V_H\to\R^q$ with $\Phi_HJ_0$ a projection onto $\im \Phi_H$, set
+\[
+                    \xi_j=J_0(X^\circ-w\tau_j).
+\]
+The pair is a linear image of a stable vector of entropy one and retains its scalar entropy. The discrepancy $X^\circ-w\tau_j-\Phi_H\xi_j$ has normalized entropy zero. Indeed the defining map $(I-\Phi_HJ_0)(I-w\lambda C)$ vanishes on $\im\Phi_H+\R w=\ker(\pi C)$ and hence factors through $\pi C$. By the common-label comparison following Lemma~\ref{lem:dependent},
+\[
+ w\tau_j+\Phi_H\xi_j\simeq X^\circ\preceq X\preceq Z_H .
+\]
+Here the containments follow from Lemmas~\ref{lem:thin} and~\ref{lem:meet}. Projection to each sensor gives \eqref{eq:singlelift}.
+\end{proof}
+
+\subsection{All projections after the lifts}
+To finish the converse at a minimal point, we compare two experiments. For the lower bound after applying $DA$, we lose at most $s+q$ on $V$ in \eqref{eq:activebound} and exactly $d$ on $W/V$ with independent draws at each visible occurrence. For the upper bound after applying $A$, we use one common draw per coordinate across sensors. Together with $\Phi U$ this gives $d+\gamma$ units of uncertainty in $\ker A$.
+
+\begin{proof}[Proof of the assertion on minimal points in Theorem~\ref{th:main}]
+By Proposition~\ref{prop:private} and \eqref{eq:coordinate} we may assume the setting of \eqref{eq:lift}. Given $\Lambda$, take independent local draws
+\begin{equation}\label{eq:wide}
+   \widehat Z_i=Z_i+\sum_{j\in J_i}
+                        (w_i^j\tau_{ij}+\Phi_i\xi_{ij}),
+   \qquad \widehat Z=(\widehat Z_i)_i ,
+\end{equation}
+using fresh copies of \eqref{eq:singlelift} at every occurrence. They are stable. In the quotient by $V_i$ the added coordinates are the distinct $\tau_{ij}$ and have joint entropy $|J_i|$. Given all added vectors the sum retains the entropy of $Z_i$. The matching upper bound follows by subadditivity and \eqref{eq:singlelift}. Thus, writing $m'=\sum_i |J_i|$,
+\begin{equation}\label{eq:wideentropy}
+     h(\widehat Z_i)=\gamma_i+|J_i|,\qquad
+     h(\widehat Z)=\gamma_{\rm loc}+m'.
+\end{equation}
+
+\para{Step 1. Lower bounds after projection}
+The map induced by $DA$ from $W/V$ to $DAW/DAV$ has kernel $(\cX+V)/V$, of dimension $d$ by \eqref{eq:coordinate}. In \eqref{eq:wide} the independent additions have full entropy $m'$ on $W/V$. Their image modulo $DAV$ has entropy $m'-d$ by \eqref{eq:fiber} and the rank bound. For each $J$, this is also the quotient image of $DA\widehat Z+\grid(DA V_J)$. Given all added pairs, the latter vector is a known translate of $DA Z+\grid(DA V_J)$. Thus the chain rule, independence and \eqref{eq:activebound}, with bounded rounding cost before normalization, give
+\begin{equation}\label{eq:after}
+  h(DA\widehat Z+\grid(DA V_J))
+     \ge m'-d+\gamma_{\rm loc}-\gamma+\delta(J).
+\end{equation}
+
+\para{Step 2. A common uncertainty in the kernel}
+Given $\Lambda$, take one fresh pair per $j$, independently of $U$ and the draws in \eqref{eq:wide}. With the joint label of $U$ and these pairs, form
+\[
+               K_0=\Phi U+\sum_{j=1}^d(w^j\tau_j+\Phi\xi_j).
+\]
+We have $AK_0=0$. In the \emph{input} quotient, \eqref{eq:lift} gives
+\[
+ K_0+\cX_0=\sum_{j=1}^d(w^j+\cX_0)\tau_j\quad\text{in }\cX/\cX_0 .
+\]
+Since $\cX\cap V=\cX_0$, these are also the coordinates of $K_0+V$ in $(\cX+V)/V$. The $\tau_j$ have joint entropy $d$ by independence and \eqref{eq:singlelift}. Given all the added pairs, $\Phi U$ retains entropy $\gamma$ by injectivity of $\Phi$ and \eqref{eq:tags}. Subadditivity gives the matching upper bound, so $h(K_0)=d+\gamma$, including $d=0$.
+
+For every $i$, \eqref{eq:absorb} gives $\Phi_i U\preceq Z_i$. The terms with $j\notin J_i$ lie below $Z_i$ by \eqref{eq:singlelift}. For $j\in J_i$ the term has a stable independent copy in \eqref{eq:wide}. By Lemma~\ref{lem:sum}, $(K_0)_i\preceq\widehat Z_i$ for all $i$, and Lemma~\ref{lem:dependent} gives $K_0\preceq\widehat Z$. By applying $A$ to $\widehat Z+K_0$ and then giving $\widehat Z$ we obtain
+\[
+     \gamma_{\rm loc}+m'=h(\widehat Z+K_0)
+                  \ge h(A\widehat Z)+\gamma+d .
+\]
+For $J=\varnothing$, \eqref{eq:after} gives the reverse bound even after projection. Therefore
+\begin{equation}\label{eq:projected}
+                h(DA\widehat Z)=h(A\widehat Z)
+                      =m'-d+\gamma_{\rm loc}-\gamma .
+\end{equation}
+
+\para{Step 3. The program}
+Take $Y_i=A_i\widehat Z_i$. These vectors are stable and lie below $\grid(U_i)$. By \eqref{eq:fiber} and \eqref{eq:wideentropy},
+\[
+     h(Y_i)\ge\gamma_i+|J_i|-(m_i-\dim U_i)
+                       =\dim U_i-a_i-\delta_i .
+\]
+Together with \eqref{eq:projected} this proves \eqref{eq:cert1}. Since $DA V_J\subseteq D\sum_{i\in J} U_i$, \eqref{eq:after} and \eqref{eq:projected} give \eqref{eq:cert2} by monotonicity. Proposition~\ref{prop:weights} proves $a\in\cP$.
+\end{proof}

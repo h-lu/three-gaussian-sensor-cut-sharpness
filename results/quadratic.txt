@@ -1,0 +1,8 @@
+b=0, 145 paths, 19 bits per suffix.
+b=1, 145 paths, 20 bits per suffix.
+b=7, 145 paths, 23 bits per suffix.
+b=16, 145 paths, 27 bits per suffix.
+b=63, 145 paths, 51 bits per suffix.
+b=150, 145 paths, 94 bits per suffix.
+b=500, 145 paths, 269 bits per suffix.
+Q(sqrt(2)): 1015 exact paths, 689 nonzero relation corrections.

@@ -1,0 +1,32 @@
+When are cuts sharp for three Gaussian sensors?
+Haibo Lu, Shanghai Institute of Technology. AI statement present.
+43 A4 pages, 27 embedded fonts, 340 resolved internal links.
+11 arXiv and 7 journal DOI targets agree with the source.
+Abstract has 137 whitespace-separated tokens. Final TeX log clean.
+25 statements and 72 labeled equations located in the PDF.
+
+Definition 2.1       page  4   sections/model.tex:14   def:regions
+Proposition 2.2      page  5   sections/model.tex:46   prop:info
+Definition 2.3       page  6   sections/model.tex:96   def:program
+Theorem 2.4          page  7   sections/model.tex:118   th:main
+Corollary 2.5        page  7   sections/model.tex:136   cor:prices
+Proposition 2.6      page  8   sections/outer.tex:16   prop:outer
+Corollary 3.1        page 11   sections/codes.tex:67   cor:spectrum
+Proposition 3.2      page 13   sections/codes.tex:145   prop:quant
+Definition 4.1       page 15   sections/entropy.tex:38   def:stable
+Lemma 4.2            page 15   sections/entropy.tex:44   lem:sum
+Lemma 4.3            page 16   sections/entropy.tex:87   lem:dependent
+Lemma 4.4            page 17   sections/entropy.tex:114   lem:meet
+Lemma 4.5            page 18   sections/entropy.tex:145   lem:thin
+Proposition 5.1      page 18   sections/weights.tex:5   prop:weights
+Lemma 6.1            page 21   sections/vertex.tex:21   lem:grid
+Lemma 6.2            page 21   sections/vertex.tex:45   lem:saturation
+Lemma 6.3            page 22   sections/vertex.tex:76   lem:shift
+Proposition 6.4      page 23   sections/vertex.tex:125   prop:private
+Lemma 7.1            page 26   sections/local.tex:52   lem:lists
+Lemma 7.2            page 27   sections/local.tex:81   lem:absorb
+Lemma 7.3            page 29   sections/local.tex:157   lem:lift
+Proposition 8.1      page 31   sections/prices.tex:5   prop:free
+Theorem 9.1          page 33   sections/algebraic.tex:13   th:field
+Lemma 9.2            page 33   sections/algebraic.tex:26   lem:matrix
+Proposition B.1      page 39   sections/interval.tex:10   prop:interval

@@ -1,0 +1,4066 @@
+{
+  "diagonal223": {
+    "additional_vertex_tests": [
+      {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "2",
+          "2"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      },
+      {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "1",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "2",
+          "1",
+          "2"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "12",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      },
+      {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "1"
+        },
+        "passes": true,
+        "rates": [
+          "2",
+          "2",
+          "1"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      }
+    ],
+    "crossing_ranks": [
+      2,
+      0,
+      0
+    ],
+    "cut_region_attainable": false,
+    "cuts": {
+      "1": 0,
+      "12": 3,
+      "123": 3,
+      "13": 3,
+      "2": 0,
+      "23": 3,
+      "3": 0
+    },
+    "outer_bounds": {
+      "1": 0,
+      "12": 3,
+      "123": 5,
+      "13": 3,
+      "2": 0,
+      "23": 3,
+      "3": 0
+    },
+    "outer_equals_program": true,
+    "outer_vertices": [
+      [
+        "0",
+        "3",
+        "3"
+      ],
+      [
+        "1",
+        "2",
+        "2"
+      ],
+      [
+        "2",
+        "1",
+        "2"
+      ],
+      [
+        "2",
+        "2",
+        "1"
+      ],
+      [
+        "3",
+        "0",
+        "3"
+      ],
+      [
+        "3",
+        "3",
+        "0"
+      ]
+    ],
+    "partition_gain": {
+      "1": 0,
+      "12": 0,
+      "123": 0,
+      "13": 0,
+      "2": 0,
+      "23": 0,
+      "3": 0
+    },
+    "price_design": {
+      "bits": 24,
+      "coefficients": [
+        "1",
+        "2",
+        "2"
+      ],
+      "copies": 1,
+      "decoder_divisor": 285,
+      "decoder_matrix": [
+        [
+          -25,
+          260,
+          -190,
+          -260,
+          380,
+          -1660,
+          1300,
+          -1900
+        ],
+        [
+          -10,
+          161,
+          -76,
+          -47,
+          152,
+          -550,
+          235,
+          -760
+        ],
+        [
+          15,
+          -156,
+          171,
+          156,
+          -171,
+          825,
+          -780,
+          855
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 3,
+      "radix": 134217728,
+      "relation_matrix": [
+        [
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "relation_modulus": 7,
+      "report_modulus": 1073741827,
+      "retained_local_rows_zero_based": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "sensor_matrices": [
+        [
+          [
+            55,
+            -52,
+            76
+          ]
+        ],
+        [
+          [
+            -2,
+            5,
+            0
+          ],
+          [
+            3,
+            0,
+            10
+          ]
+        ],
+        [
+          [
+            -2,
+            5,
+            0
+          ],
+          [
+            3,
+            0,
+            5
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "2",
+          "2"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      }
+    },
+    "price_paths": [
+      {
+        "lengths": [
+          43,
+          74,
+          74
+        ],
+        "max_error": "0",
+        "output": [
+          "0",
+          "0",
+          "0"
+        ],
+        "squared_bound": "17/9007199254740992",
+        "squared_error": "0",
+        "words": [
+          "1110000000000000000000000000000000000000000",
+          "11100000000000000000000000000000000000000000000000000000000000000000000000",
+          "11100000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      {
+        "lengths": [
+          47,
+          84,
+          78
+        ],
+        "max_error": "1/83886080",
+        "output": [
+          "-38587597/16777216",
+          "2",
+          "-464968559/134217728"
+        ],
+        "squared_bound": "17/9007199254740992",
+        "squared_error": "5161/22067638174115430400",
+        "words": [
+          "10100111001100110110011111111111111111111000001",
+          "001000110010001010110000100100110011001100110011001010100000101011111000101011111011",
+          "010101011010000001000100110011001100110011010000011101100010101111100010101110"
+        ]
+      }
+    ],
+    "price_samples": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "1/2",
+        "-1",
+        "5/4",
+        "-7/5",
+        "3/2",
+        "-11/7"
+      ]
+    ],
+    "price_test": {
+      "all_lower_bounds_minimum": "5",
+      "cut_minimizer": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "cut_minimum": "9/2",
+      "cut_multipliers": {
+        "12": "1/2",
+        "13": "1/2",
+        "23": "1/2"
+      },
+      "cuts_sharp": false,
+      "known_operational_leading_value": "5",
+      "nested_information_minimum": "3",
+      "nested_multipliers": {
+        "123": "1"
+      },
+      "ordinary": {
+        "1": "1",
+        "12": "0",
+        "123": "0",
+        "13": "0",
+        "2": "0",
+        "23": "0",
+        "3": "0"
+      },
+      "outer_minimum": "5",
+      "prices": [
+        "1",
+        "1",
+        "1"
+      ],
+      "program_minimum": "5",
+      "program_rates": [
+        "1",
+        "2",
+        "2"
+      ],
+      "special": "1"
+    },
+    "spectral_model": {
+      "extra_inequalities": [
+        {
+          "lhs": [
+            3,
+            2,
+            2
+          ],
+          "rhs": 11
+        },
+        {
+          "lhs": [
+            2,
+            3,
+            2
+          ],
+          "rhs": 11
+        },
+        {
+          "lhs": [
+            2,
+            2,
+            3
+          ],
+          "rhs": 11
+        }
+      ],
+      "gamma": [
+        [
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "3"
+        ]
+      ],
+      "rational_eigenspace_dimensions": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    "supplied_rates": {
+      "incompatible_conditions": [
+        {
+          "coefficient": -1,
+          "price": [
+            1,
+            1,
+            1
+          ],
+          "ranks_used": [
+            2,
+            0,
+            0
+          ],
+          "rhs": "-3/2"
+        },
+        "empty collection"
+      ],
+      "minimal_cut_point": true,
+      "operational": "excluded",
+      "passes": false,
+      "rates": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "tight_cuts": [
+        "12",
+        "13",
+        "23"
+      ],
+      "violated_cuts": [],
+      "violated_extra_rows_zero_based": [
+        0,
+        1,
+        2
+      ],
+      "violated_outer_bounds": [
+        "123"
+      ],
+      "zero_or_full_budget": false
+    },
+    "vertices": [
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "3",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "0",
+          "3",
+          "3"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "incompatible_conditions": [
+          {
+            "coefficient": -1,
+            "price": [
+              1,
+              1,
+              1
+            ],
+            "ranks_used": [
+              2,
+              0,
+              0
+            ],
+            "rhs": "-3/2"
+          },
+          "empty collection"
+        ],
+        "minimal_cut_point": true,
+        "operational": "excluded",
+        "passes": false,
+        "rates": [
+          "3/2",
+          "3/2",
+          "3/2"
+        ],
+        "tight_cuts": [
+          "12",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [
+          0,
+          1,
+          2
+        ],
+        "violated_outer_bounds": [
+          "123"
+        ],
+        "zero_or_full_budget": false
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "3",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "3",
+          "0",
+          "3"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "2",
+          "12",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "3"
+        },
+        "passes": true,
+        "rates": [
+          "3",
+          "3",
+          "0"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "3",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    ]
+  },
+  "diagonal234": {
+    "additional_vertex_tests": [],
+    "crossing_ranks": [
+      1,
+      0,
+      0
+    ],
+    "cut_region_attainable": true,
+    "cuts": {
+      "1": 0,
+      "12": 3,
+      "123": 3,
+      "13": 3,
+      "2": 0,
+      "23": 3,
+      "3": 0
+    },
+    "design": {
+      "bits": 24,
+      "coefficients": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "copies": 2,
+      "decoder_divisor": 817020,
+      "decoder_matrix": [
+        [
+          -4590,
+          -22950,
+          23868,
+          -13770,
+          -45900,
+          35802,
+          13770,
+          91800,
+          -107406,
+          -5416200,
+          2496960,
+          -1784592,
+          -2809080,
+          -3121200,
+          1288872
+        ],
+        [
+          -41310,
+          -206550,
+          541620,
+          -123930,
+          -413100,
+          812430,
+          123930,
+          826200,
+          -2437290,
+          -26686260,
+          15119460,
+          10410120,
+          -25281720,
+          -28090800,
+          29247480
+        ],
+        [
+          -10030,
+          -19890,
+          52156,
+          -30090,
+          -39780,
+          78234,
+          30090,
+          79560,
+          -234702,
+          -4694040,
+          1219920,
+          2636496,
+          -6138360,
+          -2705040,
+          2816424
+        ],
+        [
+          840,
+          17550,
+          -25194,
+          6525,
+          35100,
+          -37791,
+          1485,
+          -70200,
+          113373,
+          2267460,
+          -1909440,
+          1883736,
+          -302940,
+          2386800,
+          -1360476
+        ],
+        [
+          -18630,
+          -141210,
+          433296,
+          -55890,
+          -258390,
+          649944,
+          55890,
+          588870,
+          -1949832,
+          -12034980,
+          10134720,
+          8328096,
+          -11401560,
+          -20021580,
+          23397984
+        ],
+        [
+          3570,
+          -27540,
+          117606,
+          10710,
+          -55080,
+          244494,
+          -10710,
+          110160,
+          -461142,
+          1670760,
+          1689120,
+          1388016,
+          2184840,
+          -3745440,
+          5533704
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 3,
+      "radix": 16384,
+      "relation_matrix": [
+        [
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "relation_modulus": 7,
+      "report_modulus": 163841,
+      "retained_local_rows_zero_based": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "sensor_matrices": [
+        [
+          [
+            351,
+            52,
+            -405,
+            612,
+            0,
+            0
+          ],
+          [
+            177,
+            -140,
+            243,
+            0,
+            136,
+            0
+          ],
+          [
+            45,
+            -20,
+            81,
+            0,
+            0,
+            54
+          ]
+        ],
+        [
+          [
+            117,
+            26,
+            -270,
+            204,
+            0,
+            0
+          ],
+          [
+            59,
+            -70,
+            162,
+            0,
+            68,
+            0
+          ],
+          [
+            15,
+            -10,
+            54,
+            0,
+            0,
+            36
+          ]
+        ],
+        [
+          [
+            117,
+            13,
+            -90,
+            204,
+            0,
+            0
+          ],
+          [
+            59,
+            -35,
+            54,
+            0,
+            34,
+            0
+          ],
+          [
+            15,
+            -5,
+            18,
+            0,
+            0,
+            12
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "3/2",
+          "3/2"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "3/2",
+          "3/2",
+          "3/2"
+        ],
+        "special": "3/2",
+        "tight_cuts": [
+          "12",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      }
+    },
+    "outer_bounds": {
+      "1": 0,
+      "12": 3,
+      "123": 4,
+      "13": 3,
+      "2": 0,
+      "23": 3,
+      "3": 0
+    },
+    "outer_equals_program": true,
+    "outer_vertices": [
+      [
+        "0",
+        "3",
+        "3"
+      ],
+      [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      [
+        "3",
+        "0",
+        "3"
+      ],
+      [
+        "3",
+        "3",
+        "0"
+      ]
+    ],
+    "partition_gain": {
+      "1": 0,
+      "12": 0,
+      "123": 0,
+      "13": 0,
+      "2": 0,
+      "23": 0,
+      "3": 0
+    },
+    "paths": [
+      {
+        "lengths": [
+          75,
+          75,
+          75
+        ],
+        "max_error": "0",
+        "output": [
+          "0",
+          "0",
+          "0"
+        ],
+        "squared_bound": "25/36028797018963968",
+        "squared_error": "0",
+        "words": [
+          "111000000000000000000000000000000000000000000000000000000000000000000000000",
+          "111000000000000000000000000000000000000000000000000000000000000000000000000",
+          "111000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      {
+        "lengths": [
+          83,
+          83,
+          87
+        ],
+        "max_error": "15/1879048192",
+        "output": [
+          "549072523/134217728",
+          "-651914681/268435456",
+          "-2326440619/268435456"
+        ],
+        "squared_bound": "25/36028797018963968",
+        "squared_error": "168695/1922532637728936296448",
+        "words": [
+          "01100100011100110101010011000001111001111011110000000110000101011001111001011110100",
+          "01101000110001100100101010010100011101011111010100001001011010101100010011100010101",
+          "001010011000100101011010000101010011101100010010001100000001000101000001101001011011110"
+        ]
+      }
+    ],
+    "price_design": {
+      "bits": 24,
+      "coefficients": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "copies": 2,
+      "decoder_divisor": 817020,
+      "decoder_matrix": [
+        [
+          -4590,
+          -22950,
+          23868,
+          -13770,
+          -45900,
+          35802,
+          13770,
+          91800,
+          -107406,
+          -5416200,
+          2496960,
+          -1784592,
+          -2809080,
+          -3121200,
+          1288872
+        ],
+        [
+          -41310,
+          -206550,
+          541620,
+          -123930,
+          -413100,
+          812430,
+          123930,
+          826200,
+          -2437290,
+          -26686260,
+          15119460,
+          10410120,
+          -25281720,
+          -28090800,
+          29247480
+        ],
+        [
+          -10030,
+          -19890,
+          52156,
+          -30090,
+          -39780,
+          78234,
+          30090,
+          79560,
+          -234702,
+          -4694040,
+          1219920,
+          2636496,
+          -6138360,
+          -2705040,
+          2816424
+        ],
+        [
+          840,
+          17550,
+          -25194,
+          6525,
+          35100,
+          -37791,
+          1485,
+          -70200,
+          113373,
+          2267460,
+          -1909440,
+          1883736,
+          -302940,
+          2386800,
+          -1360476
+        ],
+        [
+          -18630,
+          -141210,
+          433296,
+          -55890,
+          -258390,
+          649944,
+          55890,
+          588870,
+          -1949832,
+          -12034980,
+          10134720,
+          8328096,
+          -11401560,
+          -20021580,
+          23397984
+        ],
+        [
+          3570,
+          -27540,
+          117606,
+          10710,
+          -55080,
+          244494,
+          -10710,
+          110160,
+          -461142,
+          1670760,
+          1689120,
+          1388016,
+          2184840,
+          -3745440,
+          5533704
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 3,
+      "radix": 16384,
+      "relation_matrix": [
+        [
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "relation_modulus": 7,
+      "report_modulus": 163841,
+      "retained_local_rows_zero_based": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "sensor_matrices": [
+        [
+          [
+            351,
+            52,
+            -405,
+            612,
+            0,
+            0
+          ],
+          [
+            177,
+            -140,
+            243,
+            0,
+            136,
+            0
+          ],
+          [
+            45,
+            -20,
+            81,
+            0,
+            0,
+            54
+          ]
+        ],
+        [
+          [
+            117,
+            26,
+            -270,
+            204,
+            0,
+            0
+          ],
+          [
+            59,
+            -70,
+            162,
+            0,
+            68,
+            0
+          ],
+          [
+            15,
+            -10,
+            54,
+            0,
+            0,
+            36
+          ]
+        ],
+        [
+          [
+            117,
+            13,
+            -90,
+            204,
+            0,
+            0
+          ],
+          [
+            59,
+            -35,
+            54,
+            0,
+            34,
+            0
+          ],
+          [
+            15,
+            -5,
+            18,
+            0,
+            0,
+            12
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "3/2",
+          "3/2"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "3/2",
+          "3/2",
+          "3/2"
+        ],
+        "special": "3/2",
+        "tight_cuts": [
+          "12",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      }
+    },
+    "price_paths": [
+      {
+        "lengths": [
+          75,
+          75,
+          75
+        ],
+        "max_error": "0",
+        "output": [
+          "0",
+          "0",
+          "0"
+        ],
+        "squared_bound": "25/36028797018963968",
+        "squared_error": "0",
+        "words": [
+          "111000000000000000000000000000000000000000000000000000000000000000000000000",
+          "111000000000000000000000000000000000000000000000000000000000000000000000000",
+          "111000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      {
+        "lengths": [
+          79,
+          85,
+          79
+        ],
+        "max_error": "3/234881024",
+        "output": [
+          "-308700775/134217728",
+          "7/2",
+          "-168970533/33554432"
+        ],
+        "squared_bound": "25/36028797018963968",
+        "squared_error": "4041/22067638174115430400",
+        "words": [
+          "1010011010011101001101110000010100111000011000111011000110000011011111111110011",
+          "0010001100100001110110101011001011110100101001011010110011111011101100010000010101011",
+          "0101010011010100110001000011000010101001000100001010110111101001100101011011110"
+        ]
+      }
+    ],
+    "price_samples": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "1/2",
+        "-1",
+        "5/4",
+        "-7/5",
+        "3/2",
+        "-11/7"
+      ]
+    ],
+    "price_test": {
+      "all_lower_bounds_minimum": "9/2",
+      "cut_minimizer": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "cut_minimum": "9/2",
+      "cut_multipliers": {
+        "12": "1/2",
+        "13": "1/2",
+        "23": "1/2"
+      },
+      "cuts_sharp": true,
+      "known_operational_leading_value": "9/2",
+      "nested_information_minimum": "3",
+      "nested_multipliers": {
+        "123": "1"
+      },
+      "ordinary": {
+        "1": "0",
+        "12": "0",
+        "123": "0",
+        "13": "0",
+        "2": "0",
+        "23": "0",
+        "3": "0"
+      },
+      "outer_minimum": "9/2",
+      "prices": [
+        "1",
+        "1",
+        "1"
+      ],
+      "program_minimum": "9/2",
+      "program_rates": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "special": "3/2"
+    },
+    "spectral_model": {
+      "extra_inequalities": [],
+      "gamma": [
+        [
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "4"
+        ]
+      ],
+      "rational_eigenspace_dimensions": {
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "supplied_rates": {
+      "interval": [
+        "3/2",
+        "3/2"
+      ],
+      "minimal_cut_point": true,
+      "operational": "attainable",
+      "ordinary": {
+        "1": "0",
+        "12": "0",
+        "123": "0",
+        "13": "0",
+        "2": "0",
+        "23": "0",
+        "3": "0"
+      },
+      "passes": true,
+      "rates": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "special": "3/2",
+      "tight_cuts": [
+        "12",
+        "13",
+        "23"
+      ],
+      "violated_cuts": [],
+      "violated_extra_rows_zero_based": [],
+      "violated_outer_bounds": [],
+      "zero_or_full_budget": false
+    },
+    "vertices": [
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "3",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "0",
+          "3",
+          "3"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "interval": [
+          "3/2",
+          "3/2"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "3/2",
+          "3/2",
+          "3/2"
+        ],
+        "special": "3/2",
+        "tight_cuts": [
+          "12",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "3",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "3",
+          "0",
+          "3"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "2",
+          "12",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "3"
+        },
+        "passes": true,
+        "rates": [
+          "3",
+          "3",
+          "0"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "3",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    ]
+  },
+  "digits": {
+    "additional_vertex_tests": [],
+    "crossing_ranks": [
+      0,
+      0,
+      0
+    ],
+    "cut_region_attainable": false,
+    "cuts": {
+      "1": 0,
+      "12": 1,
+      "123": 1,
+      "13": 1,
+      "2": 0,
+      "23": 1,
+      "3": 0
+    },
+    "outer_bounds": {
+      "1": 0,
+      "12": 1,
+      "123": 1,
+      "13": 1,
+      "2": 0,
+      "23": 1,
+      "3": 0
+    },
+    "outer_equals_program": false,
+    "outer_vertices": [
+      [
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "0"
+      ]
+    ],
+    "partition_gain": {
+      "1": 0,
+      "12": 0,
+      "123": 0,
+      "13": 0,
+      "2": 0,
+      "23": 0,
+      "3": 0
+    },
+    "price_design": {
+      "bits": 24,
+      "coefficients": [
+        "0",
+        "1",
+        "1"
+      ],
+      "copies": 1,
+      "decoder_divisor": 1,
+      "decoder_matrix": [
+        [
+          2,
+          1,
+          -1
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 2,
+      "radix": 67108864,
+      "relation_matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "relation_modulus": 7,
+      "report_modulus": 536870913,
+      "retained_local_rows_zero_based": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "sensor_matrices": [
+        [],
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "0",
+          "1",
+          "1"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    },
+    "price_paths": [
+      {
+        "lengths": [
+          4,
+          34,
+          34
+        ],
+        "max_error": "0",
+        "output": [
+          "0"
+        ],
+        "squared_bound": "1/281474976710656",
+        "squared_error": "0",
+        "words": [
+          "1000",
+          "1000000000000000000000000000000000",
+          "1000000000000000000000000000000000"
+        ]
+      },
+      {
+        "lengths": [
+          4,
+          36,
+          36
+        ],
+        "max_error": "0",
+        "output": [
+          "-5/2"
+        ],
+        "squared_bound": "1/281474976710656",
+        "squared_error": "0",
+        "words": [
+          "1010",
+          "010011011100000000000000000000000001",
+          "010101011110000000000000000000000001"
+        ]
+      }
+    ],
+    "price_samples": [
+      [
+        0,
+        0
+      ],
+      [
+        "1/2",
+        "-1"
+      ]
+    ],
+    "price_test": {
+      "all_lower_bounds_minimum": "21/13",
+      "cut_minimizer": [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "cut_minimum": "3/2",
+      "cut_multipliers": {
+        "12": "1/2",
+        "13": "1/2",
+        "23": "1/2"
+      },
+      "cuts_sharp": false,
+      "known_operational_leading_value": null,
+      "nested_information_minimum": "1",
+      "nested_multipliers": {
+        "123": "1"
+      },
+      "ordinary": {
+        "1": "1",
+        "12": "0",
+        "123": "0",
+        "13": "0",
+        "2": "0",
+        "23": "0",
+        "3": "0"
+      },
+      "outer_minimum": "3/2",
+      "prices": [
+        "1",
+        "1",
+        "1"
+      ],
+      "program_minimum": "2",
+      "program_rates": [
+        "0",
+        "1",
+        "1"
+      ],
+      "special": "0"
+    },
+    "spectral_model": {
+      "extra_inequalities": [
+        {
+          "lhs": [
+            5,
+            4,
+            4
+          ],
+          "rhs": 7
+        },
+        {
+          "lhs": [
+            9,
+            5,
+            5
+          ],
+          "rhs": 10
+        },
+        {
+          "lhs": [
+            4,
+            5,
+            4
+          ],
+          "rhs": 7
+        },
+        {
+          "lhs": [
+            5,
+            9,
+            5
+          ],
+          "rhs": 10
+        },
+        {
+          "lhs": [
+            4,
+            4,
+            5
+          ],
+          "rhs": 7
+        },
+        {
+          "lhs": [
+            5,
+            5,
+            9
+          ],
+          "rhs": 10
+        }
+      ],
+      "gamma": [
+        [
+          "3"
+        ]
+      ],
+      "rational_eigenspace_dimensions": {
+        "3": 1
+      }
+    },
+    "supplied_rates": {
+      "incompatible_conditions": [
+        {
+          "coefficient": -3,
+          "price": [
+            1,
+            1,
+            1
+          ],
+          "ranks_used": [
+            0,
+            0,
+            0
+          ],
+          "rhs": "-1/16"
+        },
+        "empty collection"
+      ],
+      "minimal_cut_point": false,
+      "operational": "undecided",
+      "passes": false,
+      "rates": [
+        "15/32",
+        "47/64",
+        "47/64"
+      ],
+      "tight_cuts": [],
+      "violated_cuts": [],
+      "violated_extra_rows_zero_based": [],
+      "violated_outer_bounds": [],
+      "zero_or_full_budget": false
+    },
+    "vertices": [
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "0",
+          "1",
+          "1"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "incompatible_conditions": [
+          {
+            "coefficient": -3,
+            "price": [
+              1,
+              1,
+              1
+            ],
+            "ranks_used": [
+              0,
+              0,
+              0
+            ],
+            "rhs": "-1/2"
+          },
+          "empty collection"
+        ],
+        "minimal_cut_point": true,
+        "operational": "excluded",
+        "passes": false,
+        "rates": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "tight_cuts": [
+          "12",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "1",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "0",
+          "1"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "2",
+          "12",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "1"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "1",
+          "0"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "3",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    ]
+  },
+  "edge": {
+    "additional_vertex_tests": [],
+    "crossing_ranks": [
+      0,
+      0,
+      0
+    ],
+    "cut_region_attainable": false,
+    "cuts": {
+      "1": 0,
+      "12": 1,
+      "123": 1,
+      "13": 1,
+      "2": 0,
+      "23": 1,
+      "3": 0
+    },
+    "outer_bounds": {
+      "1": 0,
+      "12": 1,
+      "123": 1,
+      "13": 1,
+      "2": 0,
+      "23": 1,
+      "3": 0
+    },
+    "outer_equals_program": false,
+    "outer_vertices": [
+      [
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "0"
+      ]
+    ],
+    "partition_gain": {
+      "1": 0,
+      "12": 0,
+      "123": 0,
+      "13": 0,
+      "2": 0,
+      "23": 0,
+      "3": 0
+    },
+    "price_design": {
+      "bits": 24,
+      "coefficients": [
+        "0",
+        "1",
+        "1"
+      ],
+      "copies": 1,
+      "decoder_divisor": 1,
+      "decoder_matrix": [
+        [
+          2,
+          1,
+          -1
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 2,
+      "radix": 67108864,
+      "relation_matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "relation_modulus": 7,
+      "report_modulus": 536870913,
+      "retained_local_rows_zero_based": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "sensor_matrices": [
+        [],
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "0",
+          "1",
+          "1"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    },
+    "price_paths": [
+      {
+        "lengths": [
+          4,
+          34,
+          34
+        ],
+        "max_error": "0",
+        "output": [
+          "0"
+        ],
+        "squared_bound": "1/281474976710656",
+        "squared_error": "0",
+        "words": [
+          "1000",
+          "1000000000000000000000000000000000",
+          "1000000000000000000000000000000000"
+        ]
+      },
+      {
+        "lengths": [
+          4,
+          36,
+          36
+        ],
+        "max_error": "0",
+        "output": [
+          "-5/2"
+        ],
+        "squared_bound": "1/281474976710656",
+        "squared_error": "0",
+        "words": [
+          "1010",
+          "010011011100000000000000000000000001",
+          "010101011110000000000000000000000001"
+        ]
+      }
+    ],
+    "price_samples": [
+      [
+        0,
+        0
+      ],
+      [
+        "1/2",
+        "-1"
+      ]
+    ],
+    "price_test": {
+      "all_lower_bounds_minimum": "2",
+      "cut_minimizer": [
+        "0",
+        "1",
+        "1"
+      ],
+      "cut_minimum": "2",
+      "cut_multipliers": {
+        "12": "1",
+        "13": "1"
+      },
+      "cuts_sharp": true,
+      "known_operational_leading_value": "2",
+      "nested_information_minimum": "1",
+      "nested_multipliers": {
+        "1": "1",
+        "123": "1"
+      },
+      "ordinary": {
+        "1": "1",
+        "12": "0",
+        "123": "0",
+        "13": "0",
+        "2": "0",
+        "23": "0",
+        "3": "0"
+      },
+      "outer_minimum": "2",
+      "prices": [
+        "2",
+        "1",
+        "1"
+      ],
+      "program_minimum": "2",
+      "program_rates": [
+        "0",
+        "1",
+        "1"
+      ],
+      "special": "0"
+    },
+    "spectral_model": {
+      "extra_inequalities": [
+        {
+          "lhs": [
+            5,
+            4,
+            4
+          ],
+          "rhs": 7
+        },
+        {
+          "lhs": [
+            9,
+            5,
+            5
+          ],
+          "rhs": 10
+        },
+        {
+          "lhs": [
+            4,
+            5,
+            4
+          ],
+          "rhs": 7
+        },
+        {
+          "lhs": [
+            5,
+            9,
+            5
+          ],
+          "rhs": 10
+        },
+        {
+          "lhs": [
+            4,
+            4,
+            5
+          ],
+          "rhs": 7
+        },
+        {
+          "lhs": [
+            5,
+            5,
+            9
+          ],
+          "rhs": 10
+        }
+      ],
+      "gamma": [
+        [
+          "3"
+        ]
+      ],
+      "rational_eigenspace_dimensions": {
+        "3": 1
+      }
+    },
+    "supplied_rates": {
+      "incompatible_conditions": [
+        {
+          "coefficient": -3,
+          "price": [
+            1,
+            1,
+            1
+          ],
+          "ranks_used": [
+            0,
+            0,
+            0
+          ],
+          "rhs": "-1/4"
+        },
+        "empty collection"
+      ],
+      "minimal_cut_point": true,
+      "operational": "excluded",
+      "passes": false,
+      "rates": [
+        "1/4",
+        "3/4",
+        "3/4"
+      ],
+      "tight_cuts": [
+        "12",
+        "13"
+      ],
+      "violated_cuts": [],
+      "violated_extra_rows_zero_based": [
+        1
+      ],
+      "violated_outer_bounds": [],
+      "zero_or_full_budget": false
+    },
+    "vertices": [
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "0",
+          "1",
+          "1"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "incompatible_conditions": [
+          {
+            "coefficient": -3,
+            "price": [
+              1,
+              1,
+              1
+            ],
+            "ranks_used": [
+              0,
+              0,
+              0
+            ],
+            "rhs": "-1/2"
+          },
+          "empty collection"
+        ],
+        "minimal_cut_point": true,
+        "operational": "excluded",
+        "passes": false,
+        "rates": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "tight_cuts": [
+          "12",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "1",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "0",
+          "1"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "2",
+          "12",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "1"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "1",
+          "0"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "3",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    ]
+  },
+  "free": {
+    "additional_vertex_tests": [
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": false,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "1",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "1",
+          "2"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "2",
+          "12"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": false,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "1"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "2",
+          "1"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "3",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    ],
+    "crossing_ranks": [
+      1,
+      1,
+      2
+    ],
+    "cut_region_attainable": false,
+    "cuts": {
+      "1": 0,
+      "12": 2,
+      "123": 2,
+      "13": 2,
+      "2": 1,
+      "23": 2,
+      "3": 1
+    },
+    "outer_bounds": {
+      "1": 0,
+      "12": 2,
+      "123": 4,
+      "13": 2,
+      "2": 1,
+      "23": 3,
+      "3": 1
+    },
+    "outer_equals_program": true,
+    "outer_vertices": [
+      [
+        "0",
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "2",
+        "1"
+      ]
+    ],
+    "partition_gain": {
+      "1": 0,
+      "12": 0,
+      "123": 1,
+      "13": 0,
+      "2": 0,
+      "23": 1,
+      "3": 0
+    },
+    "price_design": {
+      "bits": 24,
+      "coefficients": [
+        "1",
+        "1",
+        "2"
+      ],
+      "copies": 1,
+      "decoder_divisor": 3,
+      "decoder_matrix": [
+        [
+          5,
+          1,
+          3,
+          -2,
+          2
+        ],
+        [
+          -6,
+          0,
+          0,
+          3,
+          -3
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 2,
+      "radix": 67108864,
+      "relation_matrix": [
+        [
+          -1,
+          0,
+          -1,
+          0,
+          1
+        ]
+      ],
+      "relation_modulus": 7,
+      "report_modulus": 402653185,
+      "retained_local_rows_zero_based": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sensor_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": false,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "1",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "1",
+          "2"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "2",
+          "12"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      }
+    },
+    "price_paths": [
+      {
+        "lengths": [
+          33,
+          37,
+          66
+        ],
+        "max_error": "0",
+        "output": [
+          "0",
+          "0"
+        ],
+        "squared_bound": "13/4503599627370496",
+        "squared_error": "0",
+        "words": [
+          "100000000000000000000000000000000",
+          "1100000000000000000000000000000000000",
+          "110000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      {
+        "lengths": [
+          33,
+          41,
+          70
+        ],
+        "max_error": "1/167772160",
+        "output": [
+          "3/4",
+          "-46976205/33554432"
+        ],
+        "squared_bound": "13/4503599627370496",
+        "squared_error": "1/28147497671065600",
+        "words": [
+          "101000010000000000000000000000000",
+          "01001001101100100110011001100110011001101",
+          "0110101011010010100000000000000000000000010110011001100110011001100111"
+        ]
+      }
+    ],
+    "price_samples": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "1/2",
+        "-1",
+        "5/4",
+        "-7/5"
+      ]
+    ],
+    "price_test": {
+      "all_lower_bounds_minimum": "3",
+      "cut_minimizer": [
+        "1",
+        "1",
+        "1"
+      ],
+      "cut_minimum": "2",
+      "cut_multipliers": {
+        "2": "1",
+        "3": "1"
+      },
+      "cuts_sharp": false,
+      "known_operational_leading_value": "3",
+      "nested_information_minimum": "2",
+      "nested_multipliers": {
+        "23": "1"
+      },
+      "ordinary": {
+        "1": "0",
+        "12": "0",
+        "123": "0",
+        "13": "0",
+        "2": "1",
+        "23": "0",
+        "3": "0"
+      },
+      "outer_minimum": "3",
+      "prices": [
+        "0",
+        "1",
+        "1"
+      ],
+      "program_minimum": "3",
+      "program_rates": [
+        "1",
+        "1",
+        "2"
+      ],
+      "special": "0"
+    },
+    "spectral_model": null,
+    "supplied_rates": {
+      "incompatible_conditions": [
+        {
+          "coefficient": -2,
+          "price": [
+            0,
+            1,
+            1
+          ],
+          "ranks_used": [
+            0,
+            0
+          ],
+          "rhs": "-1"
+        },
+        "empty collection"
+      ],
+      "minimal_cut_point": false,
+      "operational": "excluded",
+      "passes": false,
+      "rates": [
+        "2",
+        "1",
+        "1"
+      ],
+      "tight_cuts": [
+        "2",
+        "3",
+        "23"
+      ],
+      "violated_cuts": [],
+      "violated_extra_rows_zero_based": [],
+      "violated_outer_bounds": [
+        "23"
+      ],
+      "zero_or_full_budget": true
+    },
+    "vertices": [
+      {
+        "interval": [
+          "0",
+          "0"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "0",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "0",
+          "2",
+          "2"
+        ],
+        "special": "0",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": true
+      },
+      {
+        "incompatible_conditions": [
+          {
+            "coefficient": -2,
+            "price": [
+              0,
+              1,
+              1
+            ],
+            "ranks_used": [
+              0,
+              0
+            ],
+            "rhs": "-1"
+          },
+          "empty collection"
+        ],
+        "minimal_cut_point": true,
+        "operational": "excluded",
+        "passes": false,
+        "rates": [
+          "1",
+          "1",
+          "1"
+        ],
+        "tight_cuts": [
+          "2",
+          "12",
+          "3",
+          "13",
+          "23"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [
+          "23",
+          "123"
+        ],
+        "zero_or_full_budget": true
+      }
+    ]
+  },
+  "shared": {
+    "additional_vertex_tests": [
+      {
+        "incompatible_conditions": [
+          {
+            "coefficient": -3,
+            "price": [
+              1,
+              1,
+              1
+            ],
+            "ranks_used": [
+              0,
+              0,
+              0
+            ],
+            "rhs": "-1"
+          },
+          {
+            "coefficient": 1,
+            "price": [
+              0,
+              1,
+              0
+            ],
+            "ranks_used": [
+              2
+            ],
+            "rhs": "0"
+          }
+        ],
+        "minimal_cut_point": false,
+        "operational": "undecided",
+        "passes": false,
+        "rates": [
+          "2",
+          "1",
+          "2"
+        ],
+        "tight_cuts": [
+          "2",
+          "12"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      },
+      {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": false,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "0",
+          "12": "1",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "1"
+        },
+        "passes": true,
+        "rates": [
+          "2",
+          "2",
+          "1"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "3",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      }
+    ],
+    "crossing_ranks": [
+      1,
+      1,
+      1
+    ],
+    "cut_region_attainable": false,
+    "cuts": {
+      "1": 1,
+      "12": 3,
+      "123": 4,
+      "13": 3,
+      "2": 1,
+      "23": 2,
+      "3": 1
+    },
+    "design": {
+      "bits": 24,
+      "coefficients": [
+        "1",
+        "2",
+        "2"
+      ],
+      "copies": 1,
+      "decoder_divisor": 21,
+      "decoder_matrix": [
+        [
+          3,
+          0,
+          0,
+          -12,
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          21,
+          0,
+          0,
+          0,
+          -21,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          -7,
+          0,
+          -14,
+          0,
+          14
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 2,
+      "radix": 67108864,
+      "relation_matrix": [
+        [
+          0,
+          2,
+          0,
+          -1,
+          -2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "relation_modulus": 13,
+      "report_modulus": 268435457,
+      "retained_local_rows_zero_based": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "sensor_matrices": [
+        [
+          [
+            7,
+            0,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -3,
+            2
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "1",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "2",
+          "2"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      }
+    },
+    "outer_bounds": {
+      "1": 1,
+      "12": 3,
+      "123": 5,
+      "13": 3,
+      "2": 1,
+      "23": 3,
+      "3": 1
+    },
+    "outer_equals_program": false,
+    "outer_vertices": [
+      [
+        "1",
+        "2",
+        "2"
+      ],
+      [
+        "2",
+        "1",
+        "2"
+      ],
+      [
+        "2",
+        "2",
+        "1"
+      ]
+    ],
+    "partition_gain": {
+      "1": 0,
+      "12": 0,
+      "123": 1,
+      "13": 0,
+      "2": 0,
+      "23": 1,
+      "3": 0
+    },
+    "paths": [
+      {
+        "lengths": [
+          73,
+          100,
+          89
+        ],
+        "max_error": "0",
+        "output": [
+          "1",
+          "2",
+          "3",
+          "9"
+        ],
+        "squared_bound": "7/4503599627370496",
+        "squared_error": "0",
+        "words": [
+          "0110000100110011100000101001010010101100001001011111111111111111111111100",
+          "0010100010010001101000111110000011101100100100000000000000000000000000000111111111111111111111111010",
+          "00111000101100011111100011100100110000000000000000000000000001100000000000000000000000001"
+        ]
+      },
+      {
+        "lengths": [
+          61,
+          88,
+          77
+        ],
+        "max_error": "13/1140850688",
+        "output": [
+          "-40265319/67108864",
+          "-9/8",
+          "-3947581/67108864",
+          "3595117/67108864"
+        ],
+        "squared_bound": "7/4503599627370496",
+        "squared_error": "515099/1594386858079839846400",
+        "words": [
+          "0100010001000100101000001100011101110010000100100001000111101",
+          "0010001001001000101010101010110101110000000000000000000000100110011110011110011110011100",
+          "01010101100100110110111111000011110000111100010000101110101010101010101010101"
+        ]
+      }
+    ],
+    "price_design": {
+      "bits": 24,
+      "coefficients": [
+        "1",
+        "2",
+        "2"
+      ],
+      "copies": 1,
+      "decoder_divisor": 21,
+      "decoder_matrix": [
+        [
+          3,
+          0,
+          0,
+          -12,
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          21,
+          0,
+          0,
+          0,
+          -21,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          -7,
+          0,
+          -14,
+          0,
+          14
+        ]
+      ],
+      "denominator": 1,
+      "guard_bits": 2,
+      "radix": 67108864,
+      "relation_matrix": [
+        [
+          0,
+          2,
+          0,
+          -1,
+          -2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "relation_modulus": 13,
+      "report_modulus": 268435457,
+      "retained_local_rows_zero_based": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "sensor_matrices": [
+        [
+          [
+            7,
+            0,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -3,
+            2
+          ]
+        ]
+      ],
+      "target_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "weight_certificate": {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "1",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "2",
+          "2"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      }
+    },
+    "price_paths": [
+      {
+        "lengths": [
+          49,
+          78,
+          73
+        ],
+        "max_error": "0",
+        "output": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "squared_bound": "7/4503599627370496",
+        "squared_error": "0",
+        "words": [
+          "1111000000000000000000000000000000000000000000000",
+          "111100000000000000000000000000000000000000000000000000000000000000000000000000",
+          "1110000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      {
+        "lengths": [
+          53,
+          90,
+          79
+        ],
+        "max_error": "1/167772160",
+        "output": [
+          "1/2",
+          "-1",
+          "5/4",
+          "3355443/33554432"
+        ],
+        "squared_bound": "7/4503599627370496",
+        "squared_error": "1/28147497671065600",
+        "words": [
+          "11011011001010010101011000001111111111111111111111110",
+          "010001000010001110010111011000000110000000000000000000000000101100001100110011001100110011",
+          "0110110110101011000000010100000000000000000000000001011000000000000000000000001"
+        ]
+      }
+    ],
+    "price_samples": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "1/2",
+        "-1",
+        "5/4",
+        "-7/5",
+        "3/2",
+        "-11/7",
+        "13/8"
+      ]
+    ],
+    "price_test": {
+      "all_lower_bounds_minimum": "6",
+      "cut_minimizer": [
+        "1",
+        "2",
+        "2"
+      ],
+      "cut_minimum": "6",
+      "cut_multipliers": {
+        "12": "1",
+        "13": "1"
+      },
+      "cuts_sharp": true,
+      "known_operational_leading_value": "6",
+      "nested_information_minimum": "5",
+      "nested_multipliers": {
+        "1": "1",
+        "123": "1"
+      },
+      "ordinary": {
+        "1": "1",
+        "12": "1",
+        "123": "0",
+        "13": "0",
+        "2": "0",
+        "23": "0",
+        "3": "0"
+      },
+      "outer_minimum": "6",
+      "prices": [
+        "2",
+        "1",
+        "1"
+      ],
+      "program_minimum": "6",
+      "program_rates": [
+        "1",
+        "2",
+        "2"
+      ],
+      "special": "1"
+    },
+    "spectral_model": null,
+    "supplied_rates": {
+      "interval": [
+        "1",
+        "1"
+      ],
+      "minimal_cut_point": true,
+      "operational": "attainable",
+      "ordinary": {
+        "1": "1",
+        "12": "1",
+        "123": "0",
+        "13": "0",
+        "2": "0",
+        "23": "0",
+        "3": "0"
+      },
+      "passes": true,
+      "rates": [
+        "1",
+        "2",
+        "2"
+      ],
+      "special": "1",
+      "tight_cuts": [
+        "1",
+        "12",
+        "13"
+      ],
+      "violated_cuts": [],
+      "violated_extra_rows_zero_based": [],
+      "violated_outer_bounds": [],
+      "zero_or_full_budget": false
+    },
+    "vertices": [
+      {
+        "interval": [
+          "1",
+          "1"
+        ],
+        "minimal_cut_point": true,
+        "operational": "attainable",
+        "ordinary": {
+          "1": "1",
+          "12": "1",
+          "123": "0",
+          "13": "0",
+          "2": "0",
+          "23": "0",
+          "3": "0"
+        },
+        "passes": true,
+        "rates": [
+          "1",
+          "2",
+          "2"
+        ],
+        "special": "1",
+        "tight_cuts": [
+          "1",
+          "12",
+          "13"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [],
+        "zero_or_full_budget": false
+      },
+      {
+        "incompatible_conditions": [
+          {
+            "coefficient": -2,
+            "price": [
+              0,
+              1,
+              1
+            ],
+            "ranks_used": [
+              0,
+              0
+            ],
+            "rhs": "-1"
+          },
+          {
+            "coefficient": 1,
+            "price": [
+              0,
+              1,
+              0
+            ],
+            "ranks_used": [
+              2
+            ],
+            "rhs": "0"
+          }
+        ],
+        "minimal_cut_point": true,
+        "operational": "excluded",
+        "passes": false,
+        "rates": [
+          "2",
+          "1",
+          "1"
+        ],
+        "tight_cuts": [
+          "2",
+          "12",
+          "3",
+          "13",
+          "23",
+          "123"
+        ],
+        "violated_cuts": [],
+        "violated_extra_rows_zero_based": [],
+        "violated_outer_bounds": [
+          "23",
+          "123"
+        ],
+        "zero_or_full_budget": false
+      }
+    ]
+  }
+}

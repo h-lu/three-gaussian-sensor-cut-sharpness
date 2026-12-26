@@ -1,0 +1,181 @@
+\section{What tight cuts imply about the words}\label{sec:vertex}
+
+Fix $a\in\cR_{\rm seq}\cap\cmin$ and policies satisfying \eqref{eq:rates} along a sequence. We will apply \eqref{eq:subspaces} to images of report kernels in the singleton case and verify the hypotheses of Proposition~\ref{prop:weights} in the other cases. We use only that the tight cuts cover the sensors. At a minimal point between vertices, the tight sums need not determine the individual lengths.
+
+\subsection{Small perturbations of a Gaussian center}
+The estimates will be needed on lower-dimensional sets of perturbations. To transfer the original individual length bounds, choose a center $P_0$ with the Gaussian input law conditioned on $\|P_0\|\le b$, independently of the private seeds. Let $\Lambda$ consist of this center and all four seeds. In this section and Section~\ref{sec:local}, $x$ denotes a perturbation in $\cX$ independent of $\Lambda$, and $v=Fx$ its contribution to the target. Denote the words at input $P_0+x$ by
+\[
+ M(x)=(M_i(x_i))_{i\in\all}.
+\]
+Thus $M_i(x_i)$ is a deterministic function of $\Lambda$ and $x_i$. Write $\hat v(P_0+x)$ for the decoder output from $M(x)$ using the seed in $\Lambda$. Call a perturbation small when $\|x\|\le C b^{-2}$ for a fixed $C$.
+
+For every small perturbation, the law of $P_0+x$ is dominated by $1+O(1/b)$ times the original law, uniformly for fixed $C$. Indeed in coordinates on $\cX$ the Gaussian log density is a quadratic polynomial. Translating it by $O(b^{-2})$ on a ball of radius $b+2$ changes it by $O(1/b)$, and truncation has exponentially small cost. The argument applies also to radius $b+1$ and to mixtures of such translations. Applying this density bound to the nonnegative losses transfers their expectations. For the estimation error $e=\hat v(P_0+x)-F(P_0+x)$ we obtain $\E\|2^b e\|^2=O(1)$, averaging over the center, perturbation and seeds. For the lengths it gives
+\begin{equation}\label{eq:changed}
+  \E\ell(M_i(x_i))\le a_i b+O(\Delta_b),\qquad
+  \Delta_b=\log(b+2)+\max_i(R_i-a_i b)_+=o(b),
+\end{equation}
+where $R_i$ refer to the original Gaussian law.
+
+We also need input grids whose exact images under real linear maps have the expected size at resolution $2^{-b}$. This prevents a word from using extra digits of an irrational projection to distinguish too many grid points.
+
+\begin{lemma}\label{lem:grid}
+For any finite list of fixed linear maps on finite products of scalar coordinates, there are finite grids $G_b$ in $[-b^{-3},b^{-3}]$, with spacing at least $2^{-b}$ and $|G_b|=2^{b-o(b)}$. For each listed map $C$ of rank $r$ on $d$ coordinates,
+\[
+          |C G_b^d|\le 2^{rb+o(b)},\qquad
+          H(\rnd{C U})=rb+o(b)
+\]
+when $U$ is uniform on $G_b^d$.
+\end{lemma}
+
+Appendix~\ref{sec:auxiliary} gives a proof. We choose the grids for all the maps needed in each argument, including the joint maps used in conditioning. Thus if $C_1,C_2$ and their stack are in the list,
+\begin{equation}\label{eq:gridconditional}
+ H(\rnd{C_1U}\mid C_2U)
+   \ge \big(\rank(C_1,C_2)-\rank C_2\big)b-o(b),
+\end{equation}
+where $\rank(C_1,C_2)$ denotes the rank of the stack. This follows by subtracting the exact entropy bound for $C_2U$ from the joint rounded entropy.
+
+\subsection{Entropy under supported perturbations}
+We first identify the target variations that the tight cuts must supply. Let
+\begin{equation}\label{eq:active}
+        \cX_0=\sum_{S\ {\rm tight}}\cX_S,\qquad
+        V_i=\pr_i\cX_0,\qquad V=\bigoplus_i V_i .
+\end{equation}
+Tightness determines word entropies on grids in spaces containing $\cX_0$. We then compare words under fixed small shifts in $\cX_0$.
+
+\begin{lemma}\label{lem:saturation}
+Fix a subspace $\cX_0\subseteq\cU\subseteq\cX$, a basis of $\cU$ and a linear map $C$ vanishing on $\cX_0$. Use Lemma~\ref{lem:grid} for $F,C$, the coordinate projections and their stacks in this basis. If $x$ has independent uniform grid coordinates on $\cU$, then
+\begin{equation}\label{eq:saturated}
+       H(M_S(x_S)\mid\Lambda,Cx)=a(S)b+o(b)
+                          \qquad(S\subseteq\all).
+\end{equation}
+Moreover $F\cX_0=\R^s$.
+\end{lemma}
+\begin{proof}
+For a tight $S$, fixing $x_{\bar S},Cx$ leaves the variation space $\cX_S$, since $\cX_S\subseteq\cX_0\subseteq\ker C$. By \eqref{eq:gridconditional}, $\rnd{Fx}$ still has entropy at least $r(S)b-o(b)=a(S)b-o(b)$. From $\Lambda,M(x)$ we can form $\tilde v=\hat v(P_0+x)-FP_0$. The integer difference
+\[
+       D_b=\rnd{\tilde v}-\rnd{Fx}
+       \quad\text{satisfies}\quad \mi{D_b-2^b e}\le1 .
+\]
+Thus $\E\|D_b\|^2=O(1)$. Adding independent uniform noise on $[0,1)^s$ gives a vector of differential entropy $H(D_b)$, which is $O(1)$ by the Gaussian entropy bound. Since $\Lambda,x_{\bar S}$ determine the complementary words,
+\[
+ H(M_S(x_S)\mid\Lambda,Cx,x_{\bar S})\ge a(S)b-o(b).
+\]
+By \eqref{eq:changed}, $H(M_j)\le a_j b+o(b)$ for each $j$. Conditioning further on $x_{\bar S}$ and applying the chain rule, we obtain for $i\in S$
+\[
+ H(M_i\mid\Lambda,Cx,M_{\all\setminus\{i\}})
+   \ge H(M_S\mid\Lambda,Cx,x_{\bar S})-\sum_{j\in S\setminus\{i\}}H(M_j)
+   \ge a_i b-o(b).
+\]
+As the tight sets cover the indices, the chain rule proves \eqref{eq:saturated}.
+
+If $F\cX_0\ne\R^s$, take $\cU=\cX$ and $C=\lambda F$ for a nonzero linear form $\lambda$ vanishing on $F\cX_0$. The rounded $Cx$ has entropy $b-o(b)$ and can be estimated from $M(x),\Lambda$ with bounded rounded error entropy. This contradicts \eqref{eq:saturated} for all words together and their total length bound.
+\end{proof}
+
+By \eqref{eq:AB}, $\ker A=\{x\in\cX:Fx=0\}$. At $P_0+z$ and $P_0+z+w$ we compare the words in both directions given the center and seeds. The shift $w$ is prescribed before drawing the center, seeds and kernel perturbation $z$. Uniformity over laws of $z$ will allow further conditioning.
+
+\begin{lemma}\label{lem:shift}
+Let $z$ be any small random perturbation in $\ker A$ independent of $\Lambda$. For every fixed small $w\in\cX_0$,
+\begin{equation}\label{eq:predict}
+     H(M(z+w)\mid\Lambda,M(z))+
+     H(M(z)\mid\Lambda,M(z+w))=O(\Delta_b).
+\end{equation}
+In particular $H(M_i(z_i+u)\mid\Lambda,M(z))=O(\Delta_b)$ for fixed small $u\in V_i$. The constants are uniform for each fixed size bound $C$ in the definition of small perturbations.
+\end{lemma}
+\begin{proof}
+Let $S$ be tight. Take any fixed small $w_0\in\cX$. Let $T$ be uniform on a box of side $b^{-2}$ about zero in basis coordinates of $F\cX_S$, independent of $z,\Lambda$, and let $J$ be a linear right inverse of $F$ there with image in $\cX_S$. For the input $P_0+z+w_0+JT$, the outside words are $M_{\bar S}((z+w_0)_{\bar S})$ and the target is $F(P_0+w_0)+T$. Given $\Lambda$ and those words, the inside words must supply at least
+\[
+                     a(S)b-2a(S)\log b-O(1)
+\]
+bits about $T$ by independence and the mean squared error bound. The logarithmic term is the loss of differential entropy from shrinking the box. The word entropy on $S$ is at most $a(S)b+O(\Delta_b)$ by \eqref{eq:changed}. Thus
+\[
+ H(M_S((z+w_0+JT)_S)\mid\Lambda,M_{\bar S}((z+w_0)_{\bar S}),T)
+                         =O(\Delta_b).
+\]
+Start this estimate with center radius $b+1$. At each fixed value of $T$ translate the center by $JT$. This leaves its outside coordinates unchanged. The translated ball contains the original radius-$b$ ball, and on the latter the ratio of the original center density to the translated one is bounded by the same quadratic density comparison. The entropy integrand at fixed center and seeds is nonnegative. Integration therefore gives, with the original $\Lambda$,
+\begin{equation}\label{eq:transfer}
+      H(M_S((z+w_0)_S)\mid\Lambda,M_{\bar S}((z+w_0)_{\bar S}))
+                         =O(\Delta_b).
+\end{equation}
+
+For a further fixed small shift in $\cX_S$ the outside words are unchanged. By \eqref{eq:transfer} before and after that shift, each word tuple has conditional entropy $O(\Delta_b)$ given the other tuple and $\Lambda$. Every $w\in\cX_0$ is a sum of such shifts with norms bounded by a constant times $\|w\|$, by a fixed linear section of the sum map. Taking $w_0$ successively equal to the partial sums and using the chain rule proves \eqref{eq:predict}. A fixed linear lift of $u$ through $\pr_i:\cX_0\to V_i$ proves the last assertion.
+\end{proof}
+
+\subsection{Which quotient coordinates are visible?}
+To extend the analysis beyond $\cX_0$, consider the maps
+\begin{equation}\label{eq:visible}
+     Q_i:\cX/\cX_0\longrightarrow W_i/V_i,\qquad
+                      x+\cX_0\longmapsto x_i+V_i .
+\end{equation}
+If $\all$ is tight the quotient is zero. If $\all\setminus\{i\}$ is tight then $Q_i$ is injective. Indeed, when $x_i\in V_i$ we can subtract an element of $\cX_0$ matching this coordinate, and the difference belongs to $\cX_{\all\setminus\{i\}}$. The other two kernels have a common coordinate basis, obtained by extending a basis of their intersection in each kernel and then in the whole quotient. Thus whenever there is a tight cut of size at least two,
+\begin{equation}\label{eq:coordinate}
+ \cX\cap V=\cX_0,\qquad
+ \text{each $\ker Q_i$ is spanned by part of one common basis.}
+\end{equation}
+Section~\ref{sec:local} will use \eqref{eq:coordinate}. If there is no such cut, every singleton must be tight because the tight sets cover the sensors. We treat that case here, since three kernels need not have a common coordinate basis.
+
+\subsection{Three tight singletons}\label{sec:singletons}
+Assume all three singleton bounds are tight. The private subspace $\cX_{\{i\}}$ varies freely at sensor $i$ alone. Choose a local complement of its projection at every sensor. A lift of a vector in the quotient by the three private spaces can be taken in these complements by subtracting its private parts. Split each private space into the kernel of its target map and a complement. In the resulting coordinates the supported inputs and target have the form
+\begin{equation}\label{eq:private}
+ x_i=(u_i,d_i,Q_i t),\qquad
+       v=\sum_i B_i u_i+Jt,\qquad
+ u_i\in\R^{a_i},\quad t\in\R^d .
+\end{equation}
+All $u_i,d_i,t$ vary freely and the $B_i$ are injective by the splitting and tightness. Here $Q_i$ denote the quotient maps for the sum of the private spaces. We show that a code attaining these three budgets requires a linear solution for the contribution of $t$.
+
+\begin{proposition}\label{prop:private}
+In \eqref{eq:private}, if $a\in\cR_{\rm seq}$, there are real matrices $G_i$ such that
+\begin{equation}\label{eq:factor}
+                    J=\sum_i B_i G_i Q_i .
+\end{equation}
+Consequently $a\in\cP$.
+\end{proposition}
+\begin{proof}
+In coordinates adapted to the three kernels we derive a functional identity on many grid points. Comparing two paths through these points will give linear reports.
+
+\para{Step 1. Bases and maps for the grid}
+We need the real version of Brenner's decomposition recalled in \cite[Theorem~1.1]{EW}. We derive it by splitting off lines. If a line belongs to at least two of the spaces $\ker Q_i$, choose a complementary hyperplane containing any kernel that misses the line. One can also split off a line outside the sum of the kernels, or a line in one kernel outside the sum of the other two, taking a complementary hyperplane containing the missed kernels. Each splitting respects all three spaces. On a nonzero remainder they have pairwise trivial intersection and any two sum to the whole remainder. The third is then the graph of an isomorphism between the first two. A basis and its image give two-dimensional blocks with lines generated by $e_1,e_2,e_1+e_2$. Thus on each block, of size $p=1$ or $2$, the three kernels are spanned by sublists of
+\[
+                    e_1,\ldots,e_p,\quad r=e_1+\cdots+e_p .
+\]
+Fix this basis. For each direction $h$ listed for a block let $\pi_h$ be the quotient of $\R^d$ by its line. Choose a linear form $\lambda_h$ with $\lambda_h(h)=1$. For $\pi=\pi_r$ choose $p-1$ linear forms on the quotient separating points of the projected block.
+
+Apply Lemma~\ref{lem:grid} once for $B_i,Q_i$, the target in \eqref{eq:private} with $d_i=0$, and the following maps for every block. Include $\pi_h$, the forms $\lambda_h$ on points and differences for edges and junctions, and the $p-1$ forms on $\pi(t-s)$. If $d=0$ there are no blocks and \eqref{eq:factor} is automatic.
+
+\para{Step 2. A common set of values}
+Set the private $d_i$ to zero and take the $u_i,t$ with independent uniform coordinates on the resulting grid, adding the center as before. Write $M=M(x)$. Given $\Lambda,t$ the words are independent. Giving also all $u_j$ except $u_i$ leaves $a_i b-o(b)$ bits of rounded uncertainty in $v$. Only $M_i$ can supply those bits. Thus
+\[
+     H(M_i\mid\Lambda,Q_i t)=H(M_i\mid\Lambda,t)=a_i b+o(b),
+          \qquad H(u_i\mid\Lambda,Q_i t,M_i)=o(b).
+\]
+The last assertion uses determinism and the grid sizes. The total word entropy is at most $a(\all)b+o(b)$, so $H(t\mid\Lambda,M)=db+o(b)$. Also $H(v\mid\Lambda,M)=o(b)$, since the rounded target can be estimated and
+$H(v\mid\rnd v)=o(b)$ by Lemma~\ref{lem:grid}.
+
+Order the possible $u_i$ by decreasing conditional mass given $\Lambda,Q_i t,M_i$, breaking ties lexicographically. The index $k_i$ of the realized value satisfies $\E\log k_i=o(b)$, as the mass at position $k$ is at most $1/k$. Comparison with probabilities proportional to $1/k^2$ gives $H(k_i)=o(b)$. Even after revealing the indices and $v$ given $\Lambda,M$, the residual entropy of $t$ is $db+o(b)$. We can therefore fix $\Lambda,M,(k_i)_i,v$ simultaneously so that the conditional support $A_0$ of $t$ has at least $2^{db-o(b)}$ points. On this common set the lists give $u_i=f_i(Q_i t)$ with
+\begin{equation}\label{eq:graph}
+           Jt+\sum_i B_i f_i(Q_i t)=\text{constant}
+                                \qquad(t\in A_0).
+\end{equation}
+
+\para{Step 3. Comparing paths}
+For each block we seek paths of points in $A_0$ with
+\[
+       t_j-s_j=\mu_j e_j\quad(1\le j\le p),\qquad
+       \pi t_j=\pi s_{j+1}\quad(1\le j<p).
+\]
+Starting with $s_1$ uniform on $A_0$, we sample $t_j$ uniformly in the fiber through $s_j$ modulo $e_j$, and, for $j<p$, $s_{j+1}$ uniformly in the fiber through $t_j$ modulo $r$. Each point is marginally uniform on $A_0$. Each new point adds at least $b-o(b)$ to the path entropy, since the projection determining the fiber has at most $2^{(d-1)b+o(b)}$ possible values by Lemma~\ref{lem:grid}. Hence the path entropy is at least $(d+2p-1)b-o(b)$.
+
+The projected endpoints $(\pi s_1,\pi t_p)$ have entropy at most $(d+p-2)b+o(b)$. The first projection has rank $d-1$ and their difference belongs to the projected block of dimension $p-1$. Apply the scalar image bounds of Lemma~\ref{lem:grid} to the $p-1$ forms on $\pi(t_p-s_1)$ fixed in Step 1. Given the projected endpoints and $\mu_1$, all $\mu_j$ are fixed since the only relation on the projected $e_j$ is their sum. The remaining data $\lambda_r(s_1)$ and $\lambda_r(s_{j+1}-t_j)$ for $j<p$ specify the whole path at a cost of at most $pb+o(b)$. Hence
+\[
+ H(\mu_1\mid\pi s_1,\pi t_p)
+    \ge \big[(d+2p-1)-(d+p-2)-p\big]b-o(b)=b-o(b).
+\]
+
+For large $b$ choose two paths with identical projected endpoints and distinct first edge coefficients. With primes on the second path, $\mu_j-\mu_j'=\lambda$ is the same nonzero number on all edges. Write $g_i(t)=f_i(Q_i t)$ on $A_0$. Define on this block
+\[
+       T_i e_j=-\frac{g_i(t_j)-g_i(s_j)-g_i(t'_j)+g_i(s'_j)}{\lambda}.
+\]
+Then \eqref{eq:graph} gives $J e_j=\sum_i B_i T_i e_j$. If $Q_i e_j=0$ then $T_i e_j=0$. If $Q_i r=0$, the increments telescope at the junctions of each path, and the projected endpoints agree across paths. Thus $T_i r=0$. Combining blocks gives $\ker Q_i\subseteq\ker T_i$, so $T_i=G_iQ_i$ and \eqref{eq:factor} follows.
+
+\para{Step 4. Linear reports}
+The $a_i$ coordinates of $u_i+G_i Q_i t$ are local linear reports determining $v$. Let $K_i$ be their local kernel. On $Y=\sum_i A_i K_i$ the map $D$ is injective. Indeed $D\sum_i A_i k_i=0$ implies $k\in\cX$ with all reports zero, so $Fk=0$ and $Ak=0$. Since $\dim A_i K_i\ge\dim U_i-a_i$, \eqref{eq:subspaces} and upward closure give $a\in\cP$.
+\end{proof}
