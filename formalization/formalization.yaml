@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: When are cuts sharp for three Gaussian sensors?
+  description: >-
+    Lean proofs of three principal results on one-shot Gaussian estimation
+    by three privately randomized local binary prefix encoders. The eight-weight
+    program is sufficient everywhere and exact on minimal cuts and at zero or
+    full local budgets. The results establish deterministic pointwise-uniform
+    coding and bounded overhead for algebraic graphs, vertex and price tests,
+    and the rational eigenspace criterion for readings X, Y and X+Y including
+    the specified mean-squared and almost-sure regimes.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+classification:
+  arxiv: [math.IT, cs.IT]
+  msc2020: [94A29, 94A15, 94A17]
+sources:
+  - title: When are cuts sharp for three Gaussian sensors?
+    authors: [Haibo Lu]
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/blob/311b076306ad1cca72585e61ca03b5ca3a4ea901/main.pdf
+    note: Theorem 2.4 and Corollaries 2.5 and 3.1, pp. 7 and 11–12 of the 43-page PDF.
+status:
+  scope: Three principal results, with all clauses of the three audited statements proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  notes: Proof-side status; Challenge.lean contains the three comparison-side placeholders.
+  main_results:
+    - {declaration: ThreeSensors.theorem_2_4, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: ThreeSensors.corollary_2_5, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: ThreeSensors.corollary_3_1, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.3 Astra]
+      tool_setup: >-
+        Statement preparation, independent semantic audit, proof development
+        and local checking using Lean 4.36.0 and pinned Mathlib.
+  notes: >-
+    AI-assisted mathematical formalization, source development and verification
+    with independent local proof-export replays.
+alignment:
+  namespace: ThreeSensors
+  statements:
+    - {source: Theorem 2.4, lean: ThreeSensors.theorem_2_4, module: Solution, status: proved}
+    - {source: Corollary 2.5, lean: ThreeSensors.corollary_2_5, module: Solution, status: proved}
+    - {source: Corollary 3.1, lean: ThreeSensors.corollary_3_1, module: Solution, status: proved}
+review:
+  status: Local independent semantic review and proof verification completed
+  notes: >-
+    Independent AI-assisted semantic review passed all three statements.
+    Separate fresh builds and exact theorem-type comparisons succeeded.
+    The same Solution export passed direct Lean, local Con-Ron in verified mode,
+    and NanoDa checks. The separate official workflow reports protected
+    mechanical verification.

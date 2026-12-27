@@ -1,0 +1,6 @@
+.lake/
+.work/
+*.olean
+*.ilean
+*.c
+*.o

@@ -1,0 +1,24 @@
+When are cuts sharp for three Gaussian sensors?
+Copyright 2026 Haibo Lu.
+
+The mathematical source is Haibo Lu, When are cuts sharp for three Gaussian
+sensors?, the 43-page edition at
+https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/tree/311b076306ad1cca72585e61ca03b5ca3a4ea901
+The manuscript is licensed under Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/). The source project and manuscript
+remain subject to their original terms.
+
+The original Lean code in this formalization is licensed under the Apache
+License, Version 2.0, as specified in LICENSE. This grants no rights over the
+parent manuscript's supplementary files, original examples, or external
+libraries and tools beyond their existing terms.
+
+Project structure and checking experience drew on the separate Lean work for
+Haibo Lu, Attainable Link Rates for Robust Invariance in Networked Control,
+https://doi.org/10.5281/zenodo.25549528 . The models differ and no prior proof was
+incorporated here. The exporter tooling follows conventions in Lean's
+Lake/CLI/Check.lean (Lean contributors, Apache License 2.0).
+
+Lean, Mathlib, their dependencies, independent checkers and reference data
+retain their original authorship and terms. Their source and binary
+distributions are obtained separately using the pinned dependency manifests.
