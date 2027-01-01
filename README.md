@@ -1,5 +1,9 @@
 # When are cuts sharp for three Gaussian sensors?
 
+[![Official mechanical verification CI](https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/actions/runs/52073766996)
+
+**Formalization scope:** Theorem 2.4, Corollary 2.5 and Corollary 3.1: all three selected principal statements passed official verification. [official run](https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/actions/runs/52073766996).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
 **[Read the paper (PDF, 43 pages)](main.pdf)** · [LaTeX source](main.tex) · [Reproducibility archive](three-gaussian-sensors.zip)
@@ -28,7 +32,7 @@ Sections 4–7 prove the minimal-point converse. Section 8 treats zero prices an
 
 ## Lean formalization of the three principal results
 
-[![Official mechanical verification CI](https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/actions/workflows/lean.yml)
+
 
 The [Lean 4 development](formalization/README.md) contains complete proofs of the full three principal statements as printed in the 43-page manuscript. The proof source comprises **214 files (19,352 lines)**. The exact theorem types passed independent semantic review and separate fresh Challenge and Solution builds; each proof depends only on `propext`, `Quot.sound` and `Classical.choice`. Direct Lean, local Con-Ron (verified mode) and NanoDa successfully replayed the same proof export. The CI badge tracks the separate protected workflow.
 
